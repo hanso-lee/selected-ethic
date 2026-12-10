@@ -5,12 +5,14 @@ import re
 import sys
 from html import escape
 from urllib.parse import urlsplit
+from html import unescape
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '.build-deps'))
 import markdown
 from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
+from markdown.treeprocessors import Treeprocessor
 from xml.etree.ElementTree import Element
 
 class PlainUrlProcessor(InlineProcessor):
@@ -25,6 +27,26 @@ class PlainUrlProcessor(InlineProcessor):
 class PlainUrlExtension(Extension):
     def extendMarkdown(self, md):
         md.inlinePatterns.register(PlainUrlProcessor(r'https?://[^\s<>()]+', md), 'plain-url', 85)
+
+class FootnoteNumbers(Treeprocessor):
+    def run(self, root):
+        for section in root.iter('div'):
+            if section.get('class') != 'footnote':
+                continue
+            for listing in section.findall('ol'):
+                for number, item in enumerate(listing.findall('li'), 1):
+                    paragraph = item.find('p')
+                    if paragraph is None:
+                        paragraph = item
+                    marker = Element('span', {'class': 'footnote-number'})
+                    marker.text = f'{number}.\u00a0'
+                    marker.tail = paragraph.text
+                    paragraph.text = None
+                    paragraph.insert(0, marker)
+
+class CopyableFootnotesExtension(Extension):
+    def extendMarkdown(self, md):
+        md.treeprocessors.register(FootnoteNumbers(md), 'copyable-footnote-numbers', 5)
 
 OUT = ROOT / 'docs'
 SITE = 'The Selected Ethic | 선택된 윤리'
@@ -60,7 +82,7 @@ def render(source, route, label, lang, description):
                 return '](' + prefix + other_route + ')'
         return match.group(0)
     text = re.sub(r'\]\(([^)]+)\)', local_link, text)
-    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
+    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension(), CopyableFootnotesExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
     nav = ''.join(f'<a href="{prefix}{r}"' + (' aria-current="page"' if r == route else '') + f'>{icon("home" if not r else "file")}<span>{escape(l)}</span></a>' for _, r, l, *_ in PAGES)
     title = SITE if not route else f'{label} | {SITE}'
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
@@ -68,7 +90,7 @@ def render(source, route, label, lang, description):
     if route and SITE_URL:
         alternates = ''.join(f'<link rel="alternate" hreflang="{lng}" href="{escape(SITE_URL + "/" + r, quote=True)}">' for _, r, _, lng, _ in PAGES if r)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">'
-    return f'''<!DOCTYPE html>
+    html = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -94,6 +116,15 @@ def render(source, route, label, lang, description):
 </div></main>
 </body></html>
 '''
+    def new_tab(match):
+        tag = re.sub(r'\s+(?:target|rel)="[^"]*"', '', match.group(0))
+        href = re.search(r'\bhref="([^"]*)"', tag)
+        target = urlsplit(unescape(href.group(1))) if href else None
+        # Relative links and fragments stay in the current tab. Absolute links
+        # to the configured website origin also stay in the current tab.
+        external = target and (target.scheme in ('http', 'https') or target.netloc) and (not SITE_URL or target.netloc.lower() != urlsplit(SITE_URL).netloc.lower())
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">' if external else tag
+    return re.sub(r'<a\b[^>]*>', new_tab, html)
 
 def build():
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
