@@ -98,4 +98,4 @@ UIDC의 장점 중 하나는, 그 구매력이 어떤 수준을 넘어서면 UID
 UIDC의 실현은 세계 시민들의 거대한 협력을 필요로 한다. 만약 성공한다면 시민들에게 꾸준히 경제적 기회를 제공하며, 절대적 빈곤과 언제 어떻게 일어날지 모르는 기술적 실업에 대처할 유용한 도구가 될 것이다.
 
 - 출처 표기 시 자유 이용 가능: 이한소, 『선택된 윤리』 부록 「UIDC 백서」
-- 저자 연락처: https://github.com/hanso-lee/selected-ethic
+- 저자 연락처: https://hanso-lee.github.io/selected-ethic/
