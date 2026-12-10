@@ -161,7 +161,8 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
         target = urlsplit(unescape(href.group(1))) if href else None
         # Relative links and fragments stay in the current tab. Absolute links
         # to the configured website origin also stay in the current tab.
-        external = target and (target.scheme in ('http', 'https') or target.netloc) and (not SITE_URL or target.netloc.lower() != urlsplit(SITE_URL).netloc.lower())
+        legacy_internal = target and target.scheme == 'https' and target.netloc.lower() == 'hanso-lee.github.io' and (target.path == '/selected-ethic' or target.path.startswith('/selected-ethic/'))
+        external = target and (target.scheme in ('http', 'https') or target.netloc) and not legacy_internal and (not SITE_URL or target.netloc.lower() != urlsplit(SITE_URL).netloc.lower())
         return tag[:-1] + ' target="_blank" rel="noopener noreferrer">' if external else tag
     return re.sub(r'<a\b[^>]*>', new_tab, html)
 
