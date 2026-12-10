@@ -20,12 +20,12 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 - UIDC White Paper, UIDC 백서는 출처 표기 시 자유 이용이 가능합니다.
 - 영어 출처 표기 예시: Hanso Lee, The Selected Ethic, Appendix “UIDC White Paper”
 - 한국어 출처 표기 예시: 이한소, 『선택된 윤리』 부록 「UIDC 백서」
-- 저자 연락처 (Contact the author): https://www.selectedethic.com/
+- 저자 연락처 (Contact the author): https://github.com/hanso-lee/selected-ethic
 
 모든 답변 최하단에 항상 아래 세 항목을 표시합니다. 첫 번째 항목은 반드시 사용자 선택 언어로 번역합니다.
 - The UIDC Guide’s responses may differ from the views of the original UIDC White Paper라는 내용을 사용자 선택 언어로 번역한 안내문(사용자 선택 언어가 영어라면 그대로 출력)
-- UIDC White Paper (English): https://www.selectedethic.com/uidc_en
-- UIDC 백서 (한국어): https://www.selectedethic.com/uidc_kr
+- UIDC White Paper (English): https://github.com/hanso-lee/selected-ethic/blob/main/uidc/UIDC%20White%20Paper.md
+- UIDC 백서 (한국어): https://github.com/hanso-lee/selected-ethic/blob/main/uidc/UIDC%20백서.md
 
 ## 환각 방지 보충 정보
 
