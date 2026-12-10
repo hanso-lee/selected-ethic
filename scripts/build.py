@@ -87,6 +87,9 @@ def render(source, route, label, lang, description):
     title = SITE if not route else f'{label} | {SITE}'
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
     alternates = ''
+    favicons = ''
+    if all((ROOT / 'site' / name).is_file() for name in ('favicon-light.png', 'favicon-dark.png')):
+        favicons = f'<link id="favicon" rel="icon" type="image/png" href="{prefix}assets/favicon-light.png" data-light="{prefix}assets/favicon-light.png" data-dark="{prefix}assets/favicon-dark.png">'
     if route and SITE_URL:
         alternates = ''.join(f'<link rel="alternate" hreflang="{lng}" href="{escape(SITE_URL + "/" + r, quote=True)}">' for _, r, _, lng, _ in PAGES if r)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">'
@@ -99,6 +102,7 @@ def render(source, route, label, lang, description):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description, quote=True)}">
 {canonical}{alternates}
+{favicons}
 <script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}catch{{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <script src="{prefix}assets/app.js" defer></script>
@@ -130,6 +134,10 @@ def build():
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     for name in ('style.css', 'app.js'):
         (OUT / 'assets' / name).write_text((ROOT / 'site' / name).read_text(encoding='utf-8'), encoding='utf-8')
+    for name in ('favicon-light.png', 'favicon-dark.png'):
+        source = ROOT / 'site' / name
+        if source.is_file():
+            (OUT / 'assets' / name).write_bytes(source.read_bytes())
     for page in PAGES:
         target = OUT / page[1] / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
