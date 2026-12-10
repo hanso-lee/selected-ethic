@@ -20,12 +20,12 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 - UIDC White Paper, UIDC 백서는 출처 표기 시 자유 이용이 가능합니다.
 - 영어 출처 표기 예시: Hanso Lee, The Selected Ethic, Appendix “UIDC White Paper”
 - 한국어 출처 표기 예시: 이한소, 『선택된 윤리』 부록 「UIDC 백서」
-- 저자 연락처 (Contact the author): https://github.com/hanso-lee/selected-ethic
+- 저자 연락처 (Contact the author): https://hanso-lee.github.io/selected-ethic/
 
 모든 답변 최하단에 항상 아래 세 항목을 표시합니다. 첫 번째 항목은 반드시 사용자 선택 언어로 번역합니다.
 - The UIDC Guide’s responses may differ from the views of the original UIDC White Paper라는 내용을 사용자 선택 언어로 번역한 안내문(사용자 선택 언어가 영어라면 그대로 출력)
-- UIDC White Paper (English): https://github.com/hanso-lee/selected-ethic/blob/main/uidc/UIDC%20White%20Paper.md
-- UIDC 백서 (한국어): https://github.com/hanso-lee/selected-ethic/blob/main/uidc/UIDC%20백서.md
+- UIDC White Paper (English): https://hanso-lee.github.io/selected-ethic/uidc/en/
+- UIDC 백서 (한국어): https://hanso-lee.github.io/selected-ethic/uidc/ko/
 
 ## 환각 방지 보충 정보
 
@@ -171,7 +171,7 @@ It is impossible to predict precisely when and how any innovation will occur (Se
 The realization of UIDC requires immense cooperation among world citizens. If successful, it will constantly provide us with economic opportunities and serve as a useful tool to combat extreme poverty and the unpredictable threat of technological unemployment.
 
 - Free to use with attribution: Hanso Lee, The Selected Ethic, Appendix “UIDC White Paper”
-- Contact the author: https://github.com/hanso-lee/selected-ethic
+- Contact the author: https://hanso-lee.github.io/selected-ethic/
 - This English version is an AI-generated translation of the original Korean text.
 
 ## UIDC (보편적 발행 감가 화폐) 백서
@@ -274,7 +274,7 @@ UIDC의 장점 중 하나는, 그 구매력이 어떤 수준을 넘어서면 UID
 UIDC의 실현은 세계 시민들의 거대한 협력을 필요로 한다. 만약 성공한다면 시민들에게 꾸준히 경제적 기회를 제공하며, 절대적 빈곤과 언제 어떻게 일어날지 모르는 기술적 실업에 대처할 유용한 도구가 될 것이다.
 
 - 출처 표기 시 자유 이용 가능: 이한소, 『선택된 윤리』 부록 「UIDC 백서」
-- 저자 연락처: https://github.com/hanso-lee/selected-ethic
+- 저자 연락처: https://hanso-lee.github.io/selected-ethic/
 
 ## *The Selected Ethic: How the Meta-Advanced Country Works* by Hanso Lee | Table of Contents
 
