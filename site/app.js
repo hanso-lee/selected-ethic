@@ -119,3 +119,22 @@ document.addEventListener('keydown', event => {
 });
 mobile.addEventListener('change', () => setDrawer(false, false));
 setDrawer(false, false);
+const brand = document.querySelector('.brand');
+function fitBrand() {
+  brand.style.removeProperty('font-size');
+  brand.classList.remove('hide-ko');
+  if (!mobile.matches) return;
+  const available = brand.clientWidth;
+  const range = document.createRange();
+  range.selectNodeContents(brand);
+  if (range.getBoundingClientRect().width > available) brand.classList.add('hide-ko');
+  const width = range.getBoundingClientRect().width;
+  if (width > available && available > 0) {
+    const base = parseFloat(getComputedStyle(brand).fontSize);
+    brand.style.fontSize = `${Math.floor(base * available / width * 10) / 10}px`;
+  }
+}
+new ResizeObserver(fitBrand).observe(document.querySelector('.header-start'));
+mobile.addEventListener('change', fitBrand);
+document.fonts.ready.then(fitBrand);
+fitBrand();
