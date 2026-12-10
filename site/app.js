@@ -82,6 +82,8 @@ let preference = null;
 try { preference = localStorage.getItem('theme'); } catch {}
 function applyTheme(theme) {
   root.dataset.theme = theme;
+  const favicon = document.querySelector('#favicon');
+  if (favicon) favicon.href = favicon.dataset[theme];
   toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   toggle.title = toggle.getAttribute('aria-label');
 }
