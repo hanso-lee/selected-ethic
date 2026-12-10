@@ -3,6 +3,7 @@ from pathlib import Path
 import os
 import re
 import sys
+import json
 from html import escape
 from urllib.parse import urlsplit
 from html import unescape
@@ -64,6 +65,7 @@ class SeparateQuotesExtension(Extension):
 
 OUT = ROOT / 'docs'
 SITE = 'The Selected Ethic | 선택된 윤리'
+GA_MEASUREMENT_ID = 'G-2MV2X3CK10'
 REPO = 'https://github.com/hanso-lee/selected-ethic'
 SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
 if SITE_URL:
@@ -101,6 +103,22 @@ def render(source, route, label, lang, description):
     title = SITE if not route else f'{label} | {SITE}'
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
     alternates = ''
+    analytics = ''
+    if SITE_URL:
+        hostname = json.dumps(urlsplit(SITE_URL).hostname)
+        analytics = f'''<!-- Google Analytics -->
+<script>
+if (location.hostname === {hostname} && location.protocol === 'https:') {{
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {{ window.dataLayer.push(arguments); }}
+  gtag('js', new Date());
+  gtag('config', '{GA_MEASUREMENT_ID}');
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}';
+  document.head.appendChild(tag);
+}}
+</script>'''
     favicons = ''
     if all((ROOT / 'site' / name).is_file() for name in ('favicon-light.png', 'favicon-dark.png')):
         favicons = f'<link id="favicon" rel="icon" type="image/png" href="{prefix}assets/favicon-light.png" data-light="{prefix}assets/favicon-light.png" data-dark="{prefix}assets/favicon-dark.png">'
@@ -111,6 +129,7 @@ def render(source, route, label, lang, description):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+{analytics}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{escape(title)}</title>
