@@ -9,6 +9,22 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '.build-deps'))
 import markdown
+from markdown.extensions import Extension
+from markdown.inlinepatterns import InlineProcessor
+from xml.etree.ElementTree import Element
+
+class PlainUrlProcessor(InlineProcessor):
+    ANCESTOR_EXCLUDES = ('a', 'code', 'pre')
+
+    def handleMatch(self, match, data):
+        url = match.group(0).rstrip('.,;:!?')
+        link = Element('a', {'href': url})
+        link.text = url
+        return link, match.start(0), match.start(0) + len(url)
+
+class PlainUrlExtension(Extension):
+    def extendMarkdown(self, md):
+        md.inlinePatterns.register(PlainUrlProcessor(r'https?://[^\s<>()]+', md), 'plain-url', 85)
 
 OUT = ROOT / 'docs'
 SITE = 'The Selected Ethic | 선택된 윤리'
@@ -44,7 +60,7 @@ def render(source, route, label, lang, description):
                 return '](' + prefix + other_route + ')'
         return match.group(0)
     text = re.sub(r'\]\(([^)]+)\)', local_link, text)
-    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists'], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
+    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
     nav = ''.join(f'<a href="{prefix}{r}"' + (' aria-current="page"' if r == route else '') + f'>{icon("home" if not r else "file")}<span>{escape(l)}</span></a>' for _, r, l, *_ in PAGES)
     title = SITE if not route else f'{label} | {SITE}'
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
