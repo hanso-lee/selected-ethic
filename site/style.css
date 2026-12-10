@@ -15,4 +15,38 @@
 @media(max-width:700px){.markdown{font-size:calc(15px * var(--reader-scale,1))}.markdown blockquote{font-size:calc(14px * var(--reader-scale,1))}}
 @media(max-width:380px){.header{padding:0 10px;gap:6px}.header-start{gap:6px}.brand{font-size:13px}.menu-toggle{width:24px}.header-actions{gap:4px}.header-actions .icon-button{width:26px}}
 @container header-title (max-width:260px){.brand-ko{display:none}}
+@media(max-width:700px){
+ :root{--header:72px}
+ .header{padding:0 12px;gap:8px}
+ .header-start{gap:8px}
+ .brand{font-size:16px;letter-spacing:-.35px}
+ .menu-toggle{width:34px;height:40px}
+ .header-actions{gap:8px}
+ .header-actions .icon-button{width:36px;height:40px}
+ .scroll-controls .icon-button{height:38px}
+ .header svg{width:20px;height:20px}
+ .sidebar{width:292px;padding:28px 18px 24px}
+ .nav a{font-size:15px;padding:14px 12px;gap:14px;min-height:48px}
+ .nav svg{width:19px;height:19px}
+ .sidebar-copyright{font-size:12px}
+ .sidebar-github{font-size:13px;padding:5px 10px}
+ .markdown{font-size:calc(17px * var(--reader-scale,1));line-height:1.85}
+ .markdown h1{font-size:31px}
+ .markdown h2{font-size:25px}
+ .markdown h3{font-size:22px}
+ .markdown h4{font-size:19px}
+ .markdown h5,.markdown h6{font-size:17px}
+ .markdown blockquote{font-size:calc(16px * var(--reader-scale,1))}
+ .markdown pre,.footnote{font-size:calc(14px * var(--reader-scale,1))}
+ .markdown sup{font-size:12px}
+ .copy-code{font-size:13px;min-height:38px;min-width:66px}
+ .footnote li{scroll-margin-top:calc(var(--header) + 24px)}
+}
+@media(max-width:420px){
+ :root{--header:108px}
+ .header{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:40px 40px;gap:8px;padding:10px 14px}
+ .header-start{width:100%}
+ .header-actions{justify-self:end}
+ .header-actions .icon-button{width:38px}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
