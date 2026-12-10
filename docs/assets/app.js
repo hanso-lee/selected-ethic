@@ -1,0 +1,121 @@
+const root = document.documentElement;
+async function copyCode(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    field.setAttribute('readonly', '');
+    const previousFocus = document.activeElement;
+    document.body.append(field);
+    field.select();
+    try {
+      if (!document.execCommand('copy')) throw new Error('Copy failed');
+    } finally {
+      field.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+}
+document.querySelectorAll('.markdown pre > code').forEach(code => {
+  const pre = code.parentElement;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'code-block';
+  pre.before(wrapper);
+  const toolbar = document.createElement('div');
+  toolbar.className = 'code-toolbar';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy-code';
+  button.textContent = 'Copy';
+  button.setAttribute('aria-label', 'Copy code');
+  const status = document.createElement('span');
+  status.className = 'copy-status';
+  status.setAttribute('role', 'status');
+  toolbar.append(status, button);
+  wrapper.append(pre, toolbar);
+  let reset;
+  button.addEventListener('click', async () => {
+    clearTimeout(reset);
+    button.disabled = true;
+    try {
+      await copyCode(code.textContent);
+      button.textContent = 'Copied!';
+      status.textContent = 'Copied to clipboard.';
+    } catch {
+      button.textContent = 'Retry';
+      status.textContent = 'Copy failed. Select the code and copy it manually.';
+    } finally {
+      button.disabled = false;
+      reset = setTimeout(() => { button.textContent = 'Copy'; status.textContent = ''; }, 2500);
+    }
+  });
+});
+const smaller = document.querySelector('.font-decrease');
+const larger = document.querySelector('.font-increase');
+let readerStep = 0;
+try { const value = Number(localStorage.getItem('readerStep')); if (Number.isInteger(value)) readerStep = Math.max(-2, Math.min(4, value)); } catch {}
+function applyReaderSize() {
+  root.style.setProperty('--reader-scale', 1 + readerStep * 0.1);
+  smaller.disabled = readerStep === -2;
+  larger.disabled = readerStep === 4;
+}
+function resizeReader(delta) {
+  readerStep = Math.max(-2, Math.min(4, readerStep + delta));
+  applyReaderSize();
+  try { localStorage.setItem('readerStep', String(readerStep)); } catch {}
+}
+smaller.addEventListener('click', () => resizeReader(-1));
+larger.addEventListener('click', () => resizeReader(1));
+applyReaderSize();
+function scrollPage(bottom) {
+  window.scrollTo({ top: bottom ? document.documentElement.scrollHeight : 0,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+document.querySelector('.scroll-top').addEventListener('click', () => scrollPage(false));
+document.querySelector('.scroll-bottom').addEventListener('click', () => scrollPage(true));
+const toggle = document.querySelector('.theme-toggle');
+const media = matchMedia('(prefers-color-scheme: dark)');
+let preference = null;
+try { preference = localStorage.getItem('theme'); } catch {}
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  toggle.title = toggle.getAttribute('aria-label');
+}
+applyTheme(preference || (media.matches ? 'dark' : 'light'));
+toggle.addEventListener('click', () => {
+  preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', preference); } catch {}
+  applyTheme(preference);
+});
+media.addEventListener('change', event => { if (!preference) applyTheme(event.matches ? 'dark' : 'light'); });
+const menu = document.querySelector('.menu-toggle');
+const sidebar = document.querySelector('.sidebar');
+const backdrop = document.querySelector('.backdrop');
+const mobile = matchMedia('(max-width: 700px)');
+function setDrawer(open, restoreFocus = true) {
+  document.body.classList.toggle('drawer-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  sidebar.inert = mobile.matches && !open;
+  document.querySelector('main').inert = open;
+  document.querySelector('.header-actions').inert = open;
+  if (open) sidebar.querySelector('[aria-current="page"]').focus();
+  else if (restoreFocus) menu.focus();
+}
+menu.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open')));
+backdrop.addEventListener('click', () => setDrawer(false));
+document.addEventListener('keydown', event => {
+  if (!document.body.classList.contains('drawer-open')) return;
+  if (event.key === 'Escape') { setDrawer(false); return; }
+  if (event.key !== 'Tab') return;
+  const items = [menu, ...sidebar.querySelectorAll('a')];
+  const first = items[0], last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+mobile.addEventListener('change', () => setDrawer(false, false));
+setDrawer(false, false);
