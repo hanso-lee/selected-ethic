@@ -101,6 +101,7 @@ def render(source, route, label, lang, description):
     body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension(), CopyableFootnotesExtension(), SeparateQuotesExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
     nav = ''.join(f'<a href="{prefix}{r}"' + (' aria-current="page"' if r == route else '') + f'>{icon("home" if not r else "file")}<span>{escape(l)}</span></a>' for _, r, l, *_ in PAGES)
     title = SITE if not route else f'{label} | {SITE}'
+    verification = '<meta name="naver-site-verification" content="b6bf4207e18836b0b3e695055bd3de8d4eaaf254">' if not route else ''
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
     alternates = ''
     analytics = ''
@@ -134,6 +135,7 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
 <meta name="color-scheme" content="light dark">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description, quote=True)}">
+{verification}
 {canonical}{alternates}
 {favicons}
 <script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}catch{{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}</script>
