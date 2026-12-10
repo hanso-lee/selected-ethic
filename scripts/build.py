@@ -1,0 +1,101 @@
+"""Render repository Markdown into the docs/ GitHub Pages directory."""
+from pathlib import Path
+import os
+import re
+import sys
+from html import escape
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / '.build-deps'))
+import markdown
+
+OUT = ROOT / 'docs'
+SITE = 'The Selected Ethic | 선택된 윤리'
+REPO = 'https://github.com/hanso-lee/selected-ethic'
+SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
+if SITE_URL:
+    parsed = urlsplit(SITE_URL)
+    if parsed.scheme not in ('https', 'http') or not parsed.netloc or parsed.query or parsed.fragment:
+        raise ValueError('SITE_URL must be an absolute HTTP(S) website URL without a query or fragment')
+PAGES = [
+    ('README.md', '', 'Home', 'en', 'The Selected Ethic: How the Meta-Advanced Country Works — by Hanso Lee. 선택된 윤리: 메타선진국은 어떻게 작동하는가 — 이한소 지음.'),
+    ('uidc/UIDC White Paper.md', 'uidc/en/', 'UIDC White Paper', 'en', 'Explore UIDC (Universal Issuance Demurrage Currency): daily universal issuance, currency demurrage, and automated welfare. An appendix to The Selected Ethic by Hanso Lee.'),
+    ('uidc/UIDC 백서.md', 'uidc/ko/', 'UIDC 백서', 'ko', '매일 모두에게 발행되고 일정 비율로 소멸하는 UIDC(보편적 발행 감가 화폐)의 원리와 자동화된 복지, 기술적 실업에 대한 제안을 읽어보세요. 이한소의 『선택된 윤리』 부록 전문입니다.'),
+]
+
+def icon(name):
+    if name in ('top', 'bottom'):
+        path = 'M5 4h14M12 20V8m-5 5 5-5 5 5' if name == 'top' else 'M5 20h14M12 4v12m-5-5 5 5 5-5'
+        return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
+    paths = {'home': '<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>', 'file': '<path d="M14 2H5v20h14V7Z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>', 'menu': '<path d="M4 6h16M4 12h16M4 18h16"/>', 'moon': '<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>', 'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/>'}
+    return f'<svg class="{name}" viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
+
+def render(source, route, label, lang, description):
+    prefix = '../../' if route else './'
+    text = (ROOT / source).read_text(encoding='utf-8-sig')
+    # Rewrite links to the three documents while retaining all source wording.
+    def local_link(match):
+        target = match.group(1)
+        from urllib.parse import unquote
+        decoded = unquote(target)
+        for other_source, other_route, *_ in PAGES:
+            if decoded in (f'{REPO}/blob/main/{other_source}', other_source):
+                return '](' + prefix + other_route + ')'
+        return match.group(0)
+    text = re.sub(r'\]\(([^)]+)\)', local_link, text)
+    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists'], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
+    nav = ''.join(f'<a href="{prefix}{r}"' + (' aria-current="page"' if r == route else '') + f'>{icon("home" if not r else "file")}<span>{escape(l)}</span></a>' for _, r, l, *_ in PAGES)
+    title = SITE if not route else f'{label} | {SITE}'
+    canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
+    alternates = ''
+    if route and SITE_URL:
+        alternates = ''.join(f'<link rel="alternate" hreflang="{lng}" href="{escape(SITE_URL + "/" + r, quote=True)}">' for _, r, _, lng, _ in PAGES if r)
+        alternates += f'<link rel="alternate" hreflang="x-default" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">'
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description, quote=True)}">
+{canonical}{alternates}
+<script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}catch{{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}</script>
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<script src="{prefix}assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<div class="header-start"><button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{icon('menu')}</button><a class="brand" href="{prefix}">The Selected Ethic <span class="brand-ko">| 선택된 윤리</span></a></div>
+<div class="header-actions"><div class="scroll-controls" role="group" aria-label="페이지 이동"><button class="icon-button scroll-top" type="button" aria-label="맨 위로" title="맨 위로">{icon('top')}</button><button class="icon-button scroll-bottom" type="button" aria-label="맨 아래로" title="맨 아래로">{icon('bottom')}</button></div><div class="scroll-controls font-controls" role="group" aria-label="글자 크기"><button class="icon-button font-decrease" type="button" aria-label="글자 작게" title="글자 작게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="icon-button font-increase" type="button" aria-label="글자 크게" title="글자 크게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><button class="icon-button theme-toggle" type="button" aria-label="Switch theme">{icon('moon')}{icon('sun')}</button></div>
+</header>
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><nav class="nav" aria-label="Documents">{nav}</nav><div class="sidebar-copyright"><div>© 2022 Hanso Lee</div><a class="sidebar-github" href="{REPO}">GitHub ↗</a></div></aside>
+<div class="backdrop" aria-hidden="true"></div>
+<main class="main" id="content" tabindex="-1"><div class="document">
+<article class="markdown" lang="{lang}">{body}</article>
+</div></main>
+</body></html>
+'''
+
+def build():
+    (OUT / 'assets').mkdir(parents=True, exist_ok=True)
+    for name in ('style.css', 'app.js'):
+        (OUT / 'assets' / name).write_text((ROOT / 'site' / name).read_text(encoding='utf-8'), encoding='utf-8')
+    for page in PAGES:
+        target = OUT / page[1] / 'index.html'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(render(*page), encoding='utf-8')
+        print(f'Built {target.relative_to(OUT)}')
+    (OUT / '.nojekyll').touch()
+    if SITE_URL:
+        urls = ''.join(f'<url><loc>{escape(SITE_URL + "/" + p[1])}</loc></url>' for p in PAGES)
+        (OUT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding='utf-8')
+        (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
+    else:
+        for name in ('sitemap.xml', 'robots.txt'):
+            (OUT / name).unlink(missing_ok=True)
+
+if __name__ == '__main__':
+    build()
