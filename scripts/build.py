@@ -13,6 +13,7 @@ import markdown
 from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
 from markdown.treeprocessors import Treeprocessor
+from markdown.preprocessors import Preprocessor
 from xml.etree.ElementTree import Element
 
 class PlainUrlProcessor(InlineProcessor):
@@ -48,6 +49,19 @@ class CopyableFootnotesExtension(Extension):
     def extendMarkdown(self, md):
         md.treeprocessors.register(FootnoteNumbers(md), 'copyable-footnote-numbers', 5)
 
+class SeparateQuotes(Preprocessor):
+    def run(self, lines):
+        # A bare blank line separates quotations; a quoted blank line (>)
+        # keeps paragraphs and attribution within the same quotation.
+        text = '\n'.join(lines)
+        text = re.sub(r'(?m)(^ {0,3}>[^\n]*\n)(\n+)(?= {0,3}>)', r'\1\2<!-- separate quotation -->\n\n', text)
+        return text.split('\n')
+
+class SeparateQuotesExtension(Extension):
+    def extendMarkdown(self, md):
+        # Run after fenced-code extraction so code examples remain untouched.
+        md.preprocessors.register(SeparateQuotes(md), 'separate-quotes', 24)
+
 OUT = ROOT / 'docs'
 SITE = 'The Selected Ethic | 선택된 윤리'
 REPO = 'https://github.com/hanso-lee/selected-ethic'
@@ -82,7 +96,7 @@ def render(source, route, label, lang, description):
                 return '](' + prefix + other_route + ')'
         return match.group(0)
     text = re.sub(r'\]\(([^)]+)\)', local_link, text)
-    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension(), CopyableFootnotesExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
+    body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension(), CopyableFootnotesExtension(), SeparateQuotesExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
     nav = ''.join(f'<a href="{prefix}{r}"' + (' aria-current="page"' if r == route else '') + f'>{icon("home" if not r else "file")}<span>{escape(l)}</span></a>' for _, r, l, *_ in PAGES)
     title = SITE if not route else f'{label} | {SITE}'
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/" + route, quote=True)}">' if SITE_URL else ''
