@@ -99,16 +99,17 @@ const sidebar = document.querySelector('.sidebar');
 const backdrop = document.querySelector('.backdrop');
 const mobile = matchMedia('(max-width: 700px)');
 function setDrawer(open, restoreFocus = true) {
-  document.body.classList.toggle('drawer-open', open);
+  document.body.classList.toggle('drawer-open', mobile.matches && open);
+  document.body.classList.toggle('sidebar-collapsed', !mobile.matches && !open);
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  sidebar.inert = mobile.matches && !open;
-  document.querySelector('main').inert = open;
-  document.querySelector('.header-actions').inert = open;
-  if (open) sidebar.querySelector('[aria-current="page"]').focus();
+  sidebar.inert = !open;
+  document.querySelector('main').inert = mobile.matches && open;
+  document.querySelector('.header-actions').inert = mobile.matches && open;
+  if (open && mobile.matches) sidebar.querySelector('[aria-current="page"]').focus();
   else if (restoreFocus) menu.focus();
 }
-menu.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open')));
+menu.addEventListener('click', () => setDrawer(menu.getAttribute('aria-expanded') !== 'true'));
 backdrop.addEventListener('click', () => setDrawer(false));
 document.addEventListener('keydown', event => {
   if (!document.body.classList.contains('drawer-open')) return;
@@ -119,8 +120,8 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-mobile.addEventListener('change', () => setDrawer(false, false));
-setDrawer(false, false);
+mobile.addEventListener('change', () => setDrawer(!mobile.matches, false));
+setDrawer(!mobile.matches, false);
 const brand = document.querySelector('.brand');
 function fitBrand() {
   brand.style.removeProperty('font-size');
