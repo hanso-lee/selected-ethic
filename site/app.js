@@ -1,4 +1,13 @@
 const root = document.documentElement;
+function trackPromptCopy(text) {
+  if (!text.includes('https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md')) return;
+  const language = /[가-힣]/.test(text) ? 'ko' : 'en';
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', `copy_prompt_${language}`, { prompt_language: language });
+    }
+  } catch { /* Analytics must never interrupt copying. */ }
+}
 async function copyCode(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -42,6 +51,7 @@ document.querySelectorAll('.markdown pre > code').forEach(code => {
     button.disabled = true;
     try {
       await copyCode(code.textContent);
+      trackPromptCopy(code.textContent);
       button.textContent = 'Copied!';
       status.textContent = 'Copied to clipboard.';
     } catch {
