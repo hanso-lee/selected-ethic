@@ -157,6 +157,18 @@ def build():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(*page), encoding='utf-8')
         print(f'Built {target.relative_to(OUT)}')
+    legacy = OUT / 'wcc_en' / 'index.html'
+    legacy.parent.mkdir(parents=True, exist_ok=True)
+    canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">' if SITE_URL else ''
+    legacy.write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIDC White Paper | {escape(SITE)}</title>
+{canonical}
+<meta http-equiv="refresh" content="0;url=../uidc/en/">
+<script>const destination=new URL('../uidc/en/',location.href);destination.search=location.search;destination.hash=location.hash;location.replace(destination.href);</script>
+</head><body><p>This page has moved to <a href="../uidc/en/">UIDC White Paper</a>.</p></body></html>
+''', encoding='utf-8')
     (OUT / '.nojekyll').touch()
     if SITE_URL:
         urls = ''.join(f'<url><loc>{escape(SITE_URL + "/" + p[1])}</loc></url>' for p in PAGES)
