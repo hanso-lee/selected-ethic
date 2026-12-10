@@ -9,7 +9,7 @@ ISBN: 9791160547160
 
 - [Contact the Author | 저자에게 연락하기](https://forms.gle/qEYk9ZAPj2t5Ymqe8)
 - [Instagram | 인스타그램](https://www.instagram.com/selected_ethic/)
-- [HANSO T-Shirts | HANSO 티셔츠](https://marpple.shop/kr/hanso)
+- [HANSO Goods | HANSO 굿즈](https://marpple.shop/hanso)
 
 ---
 
