@@ -122,6 +122,18 @@ It is impossible to predict precisely when and how any innovation will occur (Se
 
 The realization of UIDC requires immense cooperation among world citizens. If successful, it will constantly provide us with economic opportunities and serve as a useful tool to combat extreme poverty and the unpredictable threat of technological unemployment.
 
+---
+
 - Free to use with attribution: Hanso Lee, The Selected Ethic, Appendix “UIDC White Paper”
 - Contact the author: https://hanso-lee.github.io/selected-ethic/
 - This English version is an AI-generated translation of the original Korean text.
+
+---
+
+To learn more about UIDC, copy the prompt below and paste it into your AI service.
+
+```
+Follow the instructions in the UIDC Guide SKILL.md: https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md
+```
+
+- [Download the UIDC Guide SKILL.md](https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md)
