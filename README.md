@@ -15,26 +15,28 @@ ISBN: 9791160547160
 
 The UIDC White Paper is an appendix to *The Selected Ethic*.
 
-To learn about UIDC, copy the prompt below and paste it into your AI service.
+- [Read the UIDC White Paper](https://hanso-lee.github.io/selected-ethic/uidc/en)
+
+To learn more about UIDC, copy the prompt below and paste it into your AI service.
 
 ```
 Follow the instructions in the UIDC Guide SKILL.md: https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md
 ```
 
-- [Read the UIDC White Paper](https://hanso-lee.github.io/selected-ethic/uidc/en)
 - [Download the UIDC Guide SKILL.md](https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md)
 
 ---
 
 UIDC 백서는 『선택된 윤리』의 부록입니다.
 
-UIDC에 대해 알고 싶다면 아래 프롬프트를 AI 대화창에 붙여 넣으세요.
+- [UIDC 백서 읽기](https://hanso-lee.github.io/selected-ethic/uidc/ko)
+
+UIDC에 대해 더 알고 싶다면 아래 프롬프트를 AI 대화창에 붙여 넣으세요.
 
 ```
 다음 UIDC Guide SKILL.md의 지침을 따르시오: https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md
 ```
 
-- [UIDC 백서 읽기](https://hanso-lee.github.io/selected-ethic/uidc/ko)
 - [UIDC 가이드 스킬 다운로드](https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md)
 
 ---
