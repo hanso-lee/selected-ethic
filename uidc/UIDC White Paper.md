@@ -1,5 +1,7 @@
 # UIDC (Universal Issuance Demurrage Currency) White Paper
 
+---
+
 - This document is an appendix to *The Selected Ethic* (『선택된 윤리』, published in Korean). Section references (e.g., Section 9.2) refer to sections in the main text of the book.
 
 > "One of the stunning facts about global poverty is how little it would take to fix it, at least if we could magically transfer money into the bank accounts of the world’s poor."
