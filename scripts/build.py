@@ -191,6 +191,16 @@ def build():
 <script>const destination=new URL('../uidc/en/',location.href);destination.search=location.search;destination.hash=location.hash;location.replace(destination.href);</script>
 </head><body><p>This page has moved to <a href="../uidc/en/">UIDC White Paper</a>.</p></body></html>
 ''', encoding='utf-8')
+    home_path = urlsplit(SITE_URL).path.rstrip('/') + '/' if SITE_URL else '/'
+    (OUT / '404.html').write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | {escape(SITE)}</title>
+<meta http-equiv="refresh" content="0;url={escape(home_path, quote=True)}">
+<script>location.replace({json.dumps(home_path)});</script>
+</head><body><p>Page not found. <a href="{escape(home_path, quote=True)}">Go to homepage</a>.</p></body></html>
+''', encoding='utf-8')
     (OUT / '.nojekyll').touch()
     if SITE_URL:
         urls = ''.join(f'<url><loc>{escape(SITE_URL + "/" + p[1])}</loc></url>' for p in PAGES)
