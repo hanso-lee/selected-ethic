@@ -1,7 +1,7 @@
 # The Selected Ethic<br>선택된 윤리
-*The Selected Ethic: How the Meta-Advanced Country Works* — by Hanso Lee
+*The Selected Ethic: How the Meta-Advanced Country Works* by Hanso Lee
 
-『선택된 윤리: 메타선진국은 어떻게 작동하는가』 — 이한소 지음
+『선택된 윤리: 메타선진국은 어떻게 작동하는가』 이한소 지음
 
 ISBN: 9791160547160
 
@@ -41,7 +41,7 @@ UIDC에 대해 더 알고 싶다면 아래 프롬프트를 AI 대화창에 붙�
 
 ---
 
-## Table of Contents
+## Table of Contents of *The Selected Ethic*
 
 #### Preface ... 4
 
