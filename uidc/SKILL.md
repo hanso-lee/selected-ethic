@@ -278,9 +278,9 @@ UIDC의 실현은 세계 시민들의 거대한 협력을 필요로 한다. 만�
 
 ## Table of Contents of *The Selected Ethic*
 
-*The Selected Ethic: How the Meta-Advanced Country Works* by Hanso Lee
+*The Selected Ethic: How the Meta-Advanced Country Works* — by Hanso Lee
 
-『선택된 윤리: 메타선진국은 어떻게 작동하는가』 이한소 지음
+『선택된 윤리: 메타선진국은 어떻게 작동하는가』 — 이한소 지음
 
 #### Preface ... 4
 
