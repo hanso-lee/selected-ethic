@@ -6,7 +6,7 @@ description: "This skill introduces and explains UIDC and answers questions abou
 # Instructions
 
 1. 먼저 사용자의 언어를 확인합니다. 최대한 많은 언어 종류와 직접 입력을 선택지로 제시합니다.
-2. 사용자가 선택한 언어로 UIDC를 소개합니다.
+2. 사용자가 선택한 언어로 기술적 인류 실업과 UIDC를 소개합니다.
 
 **사용자 선택 언어로 답변합니다. 절대 답변 중간에 언어를 바꾸지 않습니다.**
 
