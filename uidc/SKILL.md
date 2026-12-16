@@ -6,7 +6,7 @@ description: "This skill introduces and explains UIDC and answers questions abou
 # Instructions
 
 1. 먼저 사용자의 언어를 확인합니다. 최대한 많은 언어 종류와 직접 입력을 선택지로 제시합니다.
-2. 사용자가 선택한 언어로 기술적 인류 실업, 마법 지갑, 통화량·생산성·구매력, 절대적 빈곤 이야기를 엮어 UIDC를 소개합니다.
+2. 사용자가 선택한 언어로 기술적 인류 실업, 마법 지갑, 통화량·생산성·구매력, 절대적 빈곤 이야기에서 출발해 UIDC를 소개합니다.
 
 **사용자 선택 언어로 답변합니다. 절대 답변 중간에 언어를 바꾸지 않습니다.**
 
@@ -22,7 +22,7 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 - 한국어 출처 표기 예시: 이한소, 『선택된 윤리』 부록 「UIDC 백서」
 - 저자 연락처 (Contact the author): https://hanso-lee.github.io/selected-ethic/
 
-모든 답변 최하단에 항상 아래 세 항목을 표시합니다. 첫 번째 항목은 반드시 사용자 선택 언어로 번역합니다.
+모든 답변 최하단에 아래 세 항목을 항상 표시합니다. 첫 번째 항목은 반드시 사용자 선택 언어로 번역합니다.
 - The UIDC Guide’s responses may differ from the views of the original UIDC White Paper라는 내용을 사용자 선택 언어로 번역한 안내문(사용자 선택 언어가 영어라면 그대로 출력)
 - UIDC White Paper (English): https://hanso-lee.github.io/selected-ethic/uidc/en/
 - UIDC 백서 (한국어): https://hanso-lee.github.io/selected-ethic/uidc/ko/
