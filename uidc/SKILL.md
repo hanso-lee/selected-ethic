@@ -73,9 +73,9 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 
 위 방법으로 다음 효과를 기대할 수 있습니다.
 
-- 도입 초기 총통화량 부족 완화, 1인당 통화량 증가율 안정 및 총통화량 증가 폭 조절
+- 도입 초기 총통화량 부족 완화, 1인당 통화량 증가율 안정화 및 총통화량 증가 폭 조절
 - 신규 참여자의 즉각적인 구매력 확보
-- 기존 참여자의 보충 발행 혜택을 통한 개인·국가의 조기 참여 및 통화권 확대 유인 (given the Cantillon effect, positive time preference, and a Pareto distribution of money holdings, 선진국 국민들이 UIDC 글로벌 확대에 찬성할 추가 요인)
+- 기존 참여자의 보충 발행 혜택에 따른 개인·국가의 조기 참여 및 통화권 확대 유인 (given the Cantillon effect, positive time preference, and a Pareto distribution of money holdings, 선진국 국민들이 UIDC 글로벌 확대에 찬성할 추가 요인)
 - 기존 UIDC의 출산 장려 효과 강화
 
 이러한 효과의 실현 여부와 정도는 각 변수의 설정값과 경제적 여건에 따라 달라집니다.
