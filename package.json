@@ -1,0 +1,14 @@
+{
+  "name": "selected-ethic-site",
+  "private": true,
+  "scripts": {
+    "build:workers": "node scripts/build-workers.cjs",
+    "dev:workers": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "deploy:workers": "wrangler deploy",
+    "check:workers": "node scripts/check-workers.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "wrangler": "4.176.0"
+  }
+}
