@@ -65,7 +65,7 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 - N: Number of Citizen Wallets (시민 지갑 수)
 - n: Number of Citizen Wallets Opened During the Previous Demurrage and Issuance Cycle (직전 소멸·발행 주기 동안 신규 개설된 시민 지갑 수)
 
-E, S, r 값은 연구와 검토 후 결정될 사안입니다.
+E, S 값은 연구와 검토 후 결정될 사안입니다.
 
 ### 예상 효과
 
