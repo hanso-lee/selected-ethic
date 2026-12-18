@@ -159,6 +159,19 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
         tag = re.sub(r'\s+(?:target|rel)="[^"]*"', '', match.group(0))
         href = re.search(r'\bhref="([^"]*)"', tag)
         target = urlsplit(unescape(href.group(1))) if href else None
+        # Keep navigation on the current host, including during a domain outage.
+        if target and target.scheme in ('http', 'https'):
+            path = target.path
+            if target.netloc.lower() == 'hanso-lee.github.io' and (path == '/selected-ethic' or path.startswith('/selected-ethic/')):
+                path = path[len('/selected-ethic'):]
+            elif target.netloc.lower() not in ('selected-ethic.hansolee2022.workers.dev', 'selectedethic.com', 'www.selectedethic.com'):
+                path = None
+            if path is not None:
+                routes = {'/' + r.rstrip('/'): r for _, r, *_ in PAGES}
+                key = path.rstrip('/') or '/'
+                if key in routes:
+                    url = target._replace(scheme='', netloc='', path=prefix + routes[key]).geturl()
+                    return tag[:href.start(1)] + escape(url, quote=True) + tag[href.end(1):]
         # Relative links and fragments stay in the current tab. Absolute links
         # to the configured website origin also stay in the current tab.
         legacy_internal = target and target.scheme == 'https' and target.netloc.lower() == 'hanso-lee.github.io' and (target.path == '/selected-ethic' or target.path.startswith('/selected-ethic/'))
@@ -175,6 +188,11 @@ def build():
         if source.is_file():
             (OUT / 'assets' / name).write_bytes(source.read_bytes())
     # Workers reads these rules; GitHub Pages uses the legacy HTML fallback.
+    (OUT / '_headers').write_text(
+        'https://selectedethic.com/*\n'
+        '  Access-Control-Allow-Origin: https://selected-ethic.hansolee2022.workers.dev\n'
+        '  Access-Control-Expose-Headers: X-Selected-Ethic\n'
+        '  X-Selected-Ethic: ready\n', encoding='utf-8')
     redirects = ROOT / 'site' / '_redirects'
     if redirects.is_file():
         (OUT / '_redirects').write_bytes(redirects.read_bytes())

@@ -151,3 +151,31 @@ new ResizeObserver(fitBrand).observe(document.querySelector('.header-start'));
 mobile.addEventListener('change', fitBrand);
 document.fonts.ready.then(fitBrand);
 fitBrand();
+async function preferOfficialDomain() {
+  if (location.origin !== 'https://selected-ethic.hansolee2022.workers.dev') return;
+  const key = 'domainRetryAfter';
+  try {
+    if (Number(sessionStorage.getItem(key)) > Date.now()) return;
+  } catch {}
+  const official = 'https://selectedethic.com' + location.pathname;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
+  const options = {signal: controller.signal, cache: 'no-store', redirect: 'error',
+    credentials: 'omit', referrerPolicy: 'no-referrer'};
+  try {
+    const status = await fetch('/api/domain-status', options);
+    if (status.ok && (await status.json()).active === true) {
+      const page = await fetch(official, {...options, method: 'HEAD'});
+      if (page.status === 200 && page.headers.get('X-Selected-Ethic') === 'ready') {
+        location.replace(official + location.search + location.hash);
+        return;
+      }
+    }
+  } catch {
+    // The static document is already usable even if the API is unavailable.
+  } finally {
+    clearTimeout(timer);
+  }
+  try { sessionStorage.setItem(key, String(Date.now() + 300000)); } catch {}
+}
+void preferOfficialDomain();
