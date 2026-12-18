@@ -2,8 +2,6 @@
 
 Hanso Lee runs *The Selected Ethic*. You can read the book introduction and both UIDC white papers without an account. This policy covers selectedethic.com and its workers.dev backup.
 
-한국어 전문은 [페이지 하단](#korean)에서 펼쳐 보실 수 있습니다.
-
 ## When you visit
 
 Cloudflare hosts the site and processes connection information such as your IP address, the requested URL, browser information and request time to deliver pages and protect the service. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
@@ -24,8 +22,9 @@ Your browser stores your theme and text size on your device until you change the
 
 For questions or requests to access, correct or delete personal information, [contact Hanso Lee](https://forms.gle/qEYk9ZAPj2t5Ymqe8). The form opens in Google Forms. Google processes submissions under its [privacy policy](https://policies.google.com/privacy). Hanso Lee uses the information you submit to handle your request. Please include only what is needed for a reply.
 
-<details id="korean" class="privacy-ko" lang="ko" markdown="1">
-<summary>개인정보 처리방침 · 한국어</summary>
+---
+
+# 개인정보 처리방침
 
 이한소가 운영하는 『선택된 윤리』 사이트에서는 회원가입 없이 책 소개와 한국어·영어 UIDC 백서를 읽을 수 있습니다. 이 방침은 selectedethic.com과 workers.dev 백업 사이트에 적용됩니다.
 
@@ -48,5 +47,3 @@ Google은 이 정보를 국외에서 처리할 수 있습니다. 개별 사용�
 테마와 글자 크기는 직접 변경하거나 사이트 데이터를 삭제할 때까지 기기의 브라우저에 저장됩니다. 브라우저에서 사이트 데이터를 삭제하거나 쿠키를 제한할 수 있으며, [Google 애널리틱스 차단 브라우저 부가 기능](https://tools.google.com/dlpage/gaoptout)을 이용할 수도 있습니다. 사이트 데이터를 삭제하면 읽기 설정도 초기화됩니다.
 
 개인정보 관련 문의나 열람·정정·삭제 요청은 [이한소에게 연락하기](https://forms.gle/qEYk9ZAPj2t5Ymqe8)를 이용해 주세요. 문의 양식은 Google 설문지에서 열리며 Google은 [개인정보처리방침](https://policies.google.com/privacy?hl=ko)에 따라 제출 정보를 처리합니다. 이한소는 요청에 답변하기 위해 제출하신 정보를 이용합니다. 답변에 필요한 정보만 적어 주세요.
-
-</details>
