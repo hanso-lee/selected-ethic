@@ -62,7 +62,6 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 
 - E: Endowment Issuance (개설 발행량)
 - S: Supplementary Issuance per New Citizen Wallet (신규 시민 지갑당 보충 발행량)
-- r: Demurrage Rate (소멸률)
 - N: Number of Citizen Wallets (시민 지갑 수)
 - n: Number of Citizen Wallets Opened During the Previous Demurrage and Issuance Cycle (직전 소멸·발행 주기 동안 신규 개설된 시민 지갑 수)
 
@@ -81,7 +80,7 @@ E, S, r 값은 연구와 검토 후 결정될 사안입니다.
 
 ### 적용 예시
 
-r = 0.1%, E = 100 IDC, S = 400 IDC라고 가정합니다.
+E = 100 IDC, S = 400 IDC라고 가정합니다.
 어떤 사람이 시민 지갑을 신규 개설하면 즉시 해당 지갑에 100 IDC가 발행됩니다.
 하루 동안 신규 개설된 시민 지갑 수 n = 10개라면, 다음 소멸·발행 시각에 nS = 4000 IDC가 모든 시민 지갑에 균등하게 나뉘어 발행됩니다.
 이때 시민 지갑 수 N = 1000개라면 각 시민 지갑에 추가 발행되는 금액 nS/N = 4 IDC입니다.
