@@ -1,3 +1,5 @@
+testing
+
 # The Selected Ethic<br>선택된 윤리
 *The Selected Ethic: How the Meta-Advanced Country Works* — by Hanso Lee
 
@@ -334,4 +336,3 @@ UIDC에 대해 더 알고 싶다면 아래 프롬프트를 AI 대화창에 붙�
 ---
 
 If you are interested in publishing this book in your country, please feel free to [contact me](https://forms.gle/qEYk9ZAPj2t5Ymqe8).
-
