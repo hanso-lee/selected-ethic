@@ -189,6 +189,10 @@ def build():
             (OUT / 'assets' / name).write_bytes(source.read_bytes())
     # Workers reads these rules; GitHub Pages uses the legacy HTML fallback.
     (OUT / '_headers').write_text(
+        '/*\n'
+        '  X-Content-Type-Options: nosniff\n'
+        '  Referrer-Policy: strict-origin-when-cross-origin\n'
+        '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n'
         'https://selectedethic.com/*\n'
         '  Access-Control-Allow-Origin: https://selected-ethic.hansolee2022.workers.dev\n'
         '  Access-Control-Expose-Headers: X-Selected-Ethic\n'
