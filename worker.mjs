@@ -16,9 +16,10 @@ async function registered(env) {
 
   const url = 'https://api.cloudflare.com/client/v4/accounts/' + account +
     '/registrar/registrations/' + domain;
+  // Reject 3xx via response.ok without forwarding credentials on older runtimes.
   const response = await fetch(url, {
     headers: { Authorization: 'Bearer ' + token },
-    redirect: 'error', signal: AbortSignal.timeout(3000)
+    redirect: 'manual', signal: AbortSignal.timeout(3000)
   });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
