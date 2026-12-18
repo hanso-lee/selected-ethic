@@ -174,6 +174,10 @@ def build():
         source = ROOT / 'site' / name
         if source.is_file():
             (OUT / 'assets' / name).write_bytes(source.read_bytes())
+    # Workers reads these rules; GitHub Pages uses the legacy HTML fallback.
+    redirects = ROOT / 'site' / '_redirects'
+    if redirects.is_file():
+        (OUT / '_redirects').write_bytes(redirects.read_bytes())
     for page in PAGES:
         target = OUT / page[1] / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
