@@ -86,7 +86,7 @@ def icon(name):
     return f'<svg class="{name}" viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
 
 def render(source, route, label, lang, description):
-    prefix = '../../' if route else './'
+    prefix = '../' * route.count('/') or './'
     text = (ROOT / source).read_text(encoding='utf-8-sig')
     # Rewrite links to the three documents while retaining all source wording.
     def local_link(match):
@@ -123,7 +123,7 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
     favicons = ''
     if all((ROOT / 'site' / name).is_file() for name in ('favicon-light.png', 'favicon-dark.png')):
         favicons = f'<link id="favicon" rel="icon" type="image/png" href="{prefix}assets/favicon-light.png" data-light="{prefix}assets/favicon-light.png" data-dark="{prefix}assets/favicon-dark.png">'
-    if route and SITE_URL:
+    if route.startswith('uidc/') and SITE_URL:
         alternates = ''.join(f'<link rel="alternate" hreflang="{lng}" href="{escape(SITE_URL + "/" + r, quote=True)}">' for _, r, _, lng, _ in PAGES if r)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">'
     html = f'''<!DOCTYPE html>
@@ -148,7 +148,7 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
 <div class="header-start"><button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{icon('menu')}</button><a class="brand" href="{prefix}">The Selected Ethic <span class="brand-ko">| 선택된 윤리</span></a></div>
 <div class="header-actions"><div class="scroll-controls" role="group" aria-label="페이지 이동"><button class="icon-button scroll-top" type="button" aria-label="맨 위로" title="맨 위로">{icon('top')}</button><button class="icon-button scroll-bottom" type="button" aria-label="맨 아래로" title="맨 아래로">{icon('bottom')}</button></div><div class="scroll-controls font-controls" role="group" aria-label="글자 크기"><button class="icon-button font-decrease" type="button" aria-label="글자 작게" title="글자 작게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="icon-button font-increase" type="button" aria-label="글자 크게" title="글자 크게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><button class="icon-button theme-toggle" type="button" aria-label="Switch theme">{icon('moon')}{icon('sun')}</button></div>
 </header>
-<aside class="sidebar" id="sidebar" aria-label="Site navigation"><nav class="nav" aria-label="Documents">{nav}</nav><div class="sidebar-copyright"><div>© 2022 Hanso Lee</div><a class="sidebar-github" href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></aside>
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><nav class="nav" aria-label="Documents">{nav}</nav><div class="sidebar-copyright"><div>© 2022 Hanso Lee</div><a class="sidebar-github" href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><div><a class="privacy-link" href="{prefix}privacy/"{' aria-current="page"' if route == 'privacy/' else ''}>Privacy Policy</a></div></div></aside>
 <div class="backdrop" aria-hidden="true"></div>
 <main class="main" id="content" tabindex="-1"><div class="document">
 <article class="markdown" lang="{lang}">{body}</article>
@@ -205,6 +205,10 @@ def build():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(*page), encoding='utf-8')
         print(f'Built {target.relative_to(OUT)}')
+    privacy = OUT / 'privacy' / 'index.html'
+    privacy.parent.mkdir(parents=True, exist_ok=True)
+    privacy.write_text(render('site/privacy.md', 'privacy/', 'Privacy Policy', 'en',
+        'How The Selected Ethic uses analytics, cookies and browser storage. 개인정보 처리방침'), encoding='utf-8')
     legacy = OUT / 'wcc_en' / 'index.html'
     legacy.parent.mkdir(parents=True, exist_ok=True)
     canonical = f'<link rel="canonical" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">' if SITE_URL else ''

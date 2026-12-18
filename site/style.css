@@ -55,3 +55,8 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .icon-button:not(:disabled):active{background:var(--hover)}.copy-code:not(:disabled):active{border-color:var(--ink);background:var(--bg)}
+.privacy-link{display:inline-block;margin-top:6px;text-decoration:none}
+.privacy-link[aria-current],.privacy-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.privacy-ko{border-block:1px solid var(--line);margin-top:36px;word-break:keep-all}
+.privacy-ko summary{cursor:pointer;padding:16px 0;font-weight:600;color:var(--accent)}
+.privacy-ko[open] summary{margin-bottom:12px}
