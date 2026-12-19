@@ -4,7 +4,7 @@ Hanso Lee runs *The Selected Ethic*. You can read the book introduction and both
 
 ## When you visit
 
-Cloudflare hosts the site and processes connection information such as your IP address, the requested URL, browser information and request time to deliver pages and protect the service. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
+Cloudflare hosts the site and processes connection information such as your IP address, the requested URL, browser information and request time to deliver pages and protect the service. Cloudflare also measures page loading performance to help improve the website. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 When you open the backup site, your browser checks whether the official site is available. If the checks succeed, it opens the same page on selectedethic.com, including the query string and fragment. If a check fails, the tab remembers when to retry for up to five minutes.
 
@@ -30,7 +30,7 @@ For questions or requests to access, correct or delete personal information, [co
 
 ## 사이트에 접속할 때
 
-사이트 호스팅을 담당하는 Cloudflare는 페이지를 전송하고 서비스를 보호하기 위해 IP 주소, 요청한 주소, 브라우저 정보, 접속 시각 등을 처리합니다. 자세한 내용은 [Cloudflare 개인정보 처리방침](https://www.cloudflare.com/privacypolicy/)에서 확인할 수 있습니다.
+사이트 호스팅을 담당하는 Cloudflare는 페이지를 전송하고 서비스를 보호하기 위해 IP 주소, 요청한 주소, 브라우저 정보, 접속 시각 등을 처리합니다. Cloudflare는 웹사이트 개선을 위해 페이지 로딩 성능도 측정합니다. 자세한 내용은 [Cloudflare 개인정보 처리방침](https://www.cloudflare.com/privacypolicy/)에서 확인할 수 있습니다.
 
 백업 사이트에 접속하면 브라우저가 공식 사이트의 이용 가능 여부를 확인합니다. 확인에 성공하면 주소의 검색 매개변수와 문서 내 위치를 유지한 채 공식 사이트의 같은 페이지로 이동합니다. 확인에 실패하면 해당 탭에 다음 확인 시점을 최대 5분간 저장합니다.
 
