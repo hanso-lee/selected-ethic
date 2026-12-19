@@ -43,7 +43,7 @@ UIDC에 대해 더 알고 싶다면 아래 프롬프트를 AI 대화창에 붙�
 
 ## Table of Contents of *The Selected Ethic*
 
-#### Preface ... 4
+### Preface ... 4
 
 > "When you have eliminated the impossible, whatever remains, however improbable, must be the truth."
 >
