@@ -1,14 +1,5 @@
-name: Build and deploy documentation
+name: Deploy GitHub Pages redirects
 on:
-  push:
-    branches: [main]
-    paths:
-      - README.md
-      - uidc/**
-      - site/**
-      - scripts/**
-      - requirements.txt
-      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
@@ -21,31 +12,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - name: Configure Pages
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Render Markdown into docs
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python scripts/build.py
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
   deploy:
-    needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy docs
-        id: deployment
+      - uses: actions/configure-pages@v5
+      - name: Create standalone redirects
+        shell: python
+        run: |
+          from pathlib import Path
+
+          base = "https://selected-ethic.hansolee2022.workers.dev/"
+          routes = {
+              "index.html": "",
+              "uidc/en/index.html": "uidc/en/",
+              "uidc/ko/index.html": "uidc/ko/",
+              "privacy/index.html": "privacy/",
+              "wcc_en/index.html": "uidc/en/",
+              "404.html": "",
+          }
+          for name, route in routes.items():
+              url = base + route
+              page = Path("redirects") / name
+              page.parent.mkdir(parents=True, exist_ok=True)
+              page.write_text(f"""<!doctype html>
+          <html lang="en"><head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="robots" content="noindex">
+          <meta name="referrer" content="no-referrer">
+          <title>The Selected Ethic</title>
+          <script>location.replace("{url}" + location.search + location.hash);</script>
+          <noscript><meta http-equiv="refresh" content="0;url={url}"></noscript>
+          </head><body><a href="{url}">Continue to The Selected Ethic</a></body></html>
+          """, encoding="utf-8")
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: redirects
+      - id: deployment
         uses: actions/deploy-pages@v4
