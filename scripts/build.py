@@ -185,7 +185,7 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
 <main class="main" id="content" tabindex="-1"><div class="document">
 <article class="markdown" lang="{lang}">{body}
 <hr>
-<p lang="en"><a href="{REPO}/blob/main/{quote(str(source))}" target="_blank" rel="noopener noreferrer">Download this page as Markdown</a></p>
+<p lang="en" style="text-align:right;font-size:0.85em"><a href="{REPO}/blob/main/{quote(str(source))}" target="_blank" rel="noopener noreferrer">Download this page as Markdown</a></p>
 </article>
 </div></main>
 </body></html>
