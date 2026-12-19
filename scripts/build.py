@@ -5,7 +5,7 @@ import re
 import sys
 import json
 from html import escape
-from urllib.parse import urlsplit, unquote
+from urllib.parse import quote, urlsplit, unquote
 from html import unescape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,35 +121,6 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
     if route.startswith('uidc/') and SITE_URL:
         alternates = ''.join(f'<link rel="alternate" hreflang="{lng}" href="{escape(SITE_URL + "/" + r, quote=True)}">' for _, r, _, lng, _ in PAGES if r)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{escape(SITE_URL + "/uidc/en/", quote=True)}">'
-    html = f'''<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-{analytics}
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>{escape(title)}</title>
-<meta name="description" content="{escape(description, quote=True)}">
-{verification}
-{canonical}{alternates}
-{favicons}
-<script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}catch{{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}</script>
-<link rel="stylesheet" href="{prefix}assets/style.css">
-<script src="{prefix}assets/app.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="header">
-<div class="header-start"><button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{icon('menu')}</button><a class="brand" href="{prefix}">The Selected Ethic <span class="brand-ko">| 선택된 윤리</span></a></div>
-<div class="header-actions"><div class="scroll-controls" role="group" aria-label="페이지 이동"><button class="icon-button scroll-top" type="button" aria-label="맨 위로" title="맨 위로">{icon('top')}</button><button class="icon-button scroll-bottom" type="button" aria-label="맨 아래로" title="맨 아래로">{icon('bottom')}</button></div><div class="scroll-controls font-controls" role="group" aria-label="글자 크기"><button class="icon-button font-decrease" type="button" aria-label="글자 작게" title="글자 작게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="icon-button font-increase" type="button" aria-label="글자 크게" title="글자 크게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><button class="icon-button theme-toggle" type="button" aria-label="Switch theme">{icon('moon')}{icon('sun')}</button></div>
-</header>
-<aside class="sidebar" id="sidebar" aria-label="Site navigation"><nav class="nav" aria-label="Documents">{nav}</nav><div class="sidebar-copyright"><div>© 2022 Hanso Lee</div><div><a class="privacy-link" href="{prefix}privacy/"{' aria-current="page"' if route == 'privacy/' else ''}>Privacy Policy</a></div><a class="sidebar-github" href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></aside>
-<div class="backdrop" aria-hidden="true"></div>
-<main class="main" id="content" tabindex="-1"><div class="document">
-<article class="markdown" lang="{lang}">{body}</article>
-</div></main>
-</body></html>
-'''
     documents = {src: r for src, r, *_ in PAGES}
     documents['site/privacy.md'] = 'privacy/'
     routes = {'/' + r.rstrip('/'): r for r in documents.values()}
@@ -186,7 +157,40 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
         if host and not legacy and host not in hosts:
             return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
         return tag
-    return re.sub(r'<a\b[^>]*>', new_tab, html)
+    body = re.sub(r'<a\b[^>]*>', new_tab, body)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+{analytics}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description, quote=True)}">
+{verification}
+{canonical}{alternates}
+{favicons}
+<script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}catch{{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}</script>
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<script src="{prefix}assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<div class="header-start"><button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{icon('menu')}</button><a class="brand" href="{prefix}">The Selected Ethic <span class="brand-ko">| 선택된 윤리</span></a></div>
+<div class="header-actions"><div class="scroll-controls" role="group" aria-label="페이지 이동"><button class="icon-button scroll-top" type="button" aria-label="맨 위로" title="맨 위로">{icon('top')}</button><button class="icon-button scroll-bottom" type="button" aria-label="맨 아래로" title="맨 아래로">{icon('bottom')}</button></div><div class="scroll-controls font-controls" role="group" aria-label="글자 크기"><button class="icon-button font-decrease" type="button" aria-label="글자 작게" title="글자 작게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="icon-button font-increase" type="button" aria-label="글자 크게" title="글자 크게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><button class="icon-button theme-toggle" type="button" aria-label="Switch theme">{icon('moon')}{icon('sun')}</button></div>
+</header>
+<aside class="sidebar" id="sidebar" aria-label="Site navigation"><nav class="nav" aria-label="Documents">{nav}</nav><div class="sidebar-copyright"><div>© 2022 Hanso Lee</div><div><a class="privacy-link" href="{prefix}privacy/"{' aria-current="page"' if route == 'privacy/' else ''}>Privacy Policy</a></div><a class="sidebar-github" href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></aside>
+<div class="backdrop" aria-hidden="true"></div>
+<main class="main" id="content" tabindex="-1"><div class="document">
+<article class="markdown" lang="{lang}">{body}
+<hr>
+<p lang="en"><a href="{REPO}/blob/main/{quote(str(source))}" target="_blank" rel="noopener noreferrer">Download this page as Markdown</a></p>
+</article>
+</div></main>
+</body></html>
+'''
+
 
 def build():
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
