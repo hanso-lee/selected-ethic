@@ -1,3 +1,4 @@
+void preferOfficialDomain();
 const root = document.documentElement;
 function trackPromptCopy(text) {
   if (!text.includes('https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md')) return;
@@ -90,6 +91,7 @@ const toggle = document.querySelector('.theme-toggle');
 const media = matchMedia('(prefers-color-scheme: dark)');
 let preference = null;
 try { preference = localStorage.getItem('theme'); } catch {}
+if (preference !== 'dark' && preference !== 'light') preference = null;
 function applyTheme(theme) {
   root.dataset.theme = theme;
   const favicon = document.querySelector('#favicon');
@@ -114,11 +116,15 @@ function setDrawer(open, restoreFocus = true) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   sidebar.inert = !open;
-  document.querySelector('main').inert = mobile.matches && open;
-  document.querySelector('.header-actions').inert = mobile.matches && open;
-  if (open && mobile.matches) sidebar.querySelector('[aria-current="page"]').focus();
+  document.querySelectorAll('main, .header-actions, .brand, .skip').forEach(element => {
+    element.inert = mobile.matches && open;
+  });
+  if (open && mobile.matches) (sidebar.querySelector('[aria-current="page"]') || sidebar.querySelector('a'))?.focus();
   else if (restoreFocus) menu.focus();
 }
+window.addEventListener('pageshow', event => {
+  if (event.persisted && mobile.matches && document.body.classList.contains('drawer-open')) setDrawer(false);
+});
 menu.addEventListener('click', () => setDrawer(menu.getAttribute('aria-expanded') !== 'true'));
 backdrop.addEventListener('click', () => setDrawer(false));
 document.addEventListener('keydown', event => {
@@ -178,4 +184,3 @@ async function preferOfficialDomain() {
   }
   try { sessionStorage.setItem(key, String(Date.now() + 300000)); } catch {}
 }
-void preferOfficialDomain();

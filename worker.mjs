@@ -1,13 +1,17 @@
 const backup = 'https://selected-ethic.hanso-lee.workers.dev';
 const domain = 'selectedethic.com';
 let cachedUntil = 0;
+let retryAfter = 0;
 
 function unavailable(reason) {
+  retryAfter = Date.now() + 10000;
+  cachedUntil = 0;
   console.warn('Domain check:', reason);
   return false;
 }
 
 async function registered(env) {
+  if (Date.now() < retryAfter) return false;
   const account = env.REGISTRAR_ACCOUNT_ID?.trim();
   const token = env.REGISTRAR_TOKEN?.trim();
   if (!token) return unavailable('missing token');
@@ -31,6 +35,7 @@ async function registered(env) {
   if (result?.domain_name !== domain) return unavailable('registration name mismatch');
   if (result.status !== 'active') return unavailable('registration not active');
   // Recheck within one minute, never past expiry. Leave time for navigation.
+  if (typeof result.expires_at !== 'string') return unavailable('missing expiry');
   const until = Math.min(Date.now() + 60000, Date.parse(result.expires_at) - 10000);
   if (!(until > Date.now())) return unavailable('expired or missing expiry');
   cachedUntil = until;
@@ -48,7 +53,7 @@ export default {
     try {
       active = await registered(env);
     } catch (error) {
-      unavailable(error.name === 'TimeoutError' ? 'timeout' : 'fetch or response error');
+      unavailable(error?.name === 'TimeoutError' ? 'timeout' : 'fetch or response error');
       // Never redirect when the registrar cannot confirm ownership.
     }
     return Response.json({active}, {headers: {'Cache-Control': 'no-store'}});

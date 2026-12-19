@@ -1,16 +1,17 @@
-"""Render repository Markdown into the docs/ GitHub Pages directory."""
+"""Render repository Markdown into the static output directory."""
 from pathlib import Path
 import os
 import re
 import sys
 import json
 from html import escape
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 from html import unescape
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '.build-deps'))
 import markdown
+import nh3
 from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
 from markdown.treeprocessors import Treeprocessor
@@ -88,17 +89,11 @@ def icon(name):
 def render(source, route, label, lang, description):
     prefix = '../' * route.count('/') or './'
     text = (ROOT / source).read_text(encoding='utf-8-sig')
-    # Rewrite links to the three documents while retaining all source wording.
-    def local_link(match):
-        target = match.group(1)
-        from urllib.parse import unquote
-        decoded = unquote(target)
-        for other_source, other_route, *_ in PAGES:
-            if decoded in (f'{REPO}/blob/main/{other_source}', other_source):
-                return '](' + prefix + other_route + ')'
-        return match.group(0)
-    text = re.sub(r'\]\(([^)]+)\)', local_link, text)
     body = markdown.markdown(text, extensions=['extra', 'toc', 'sane_lists', PlainUrlExtension(), CopyableFootnotesExtension(), SeparateQuotesExtension()], extension_configs={'toc': {'permalink': False}, 'footnotes': {'BACKLINK_TEXT': '↩'}})
+    # Sanitize only document content, before inserting trusted site controls and scripts.
+    body = nh3.clean(body, attributes={**nh3.ALLOWED_ATTRIBUTES,
+        '*': {'id', 'class', 'lang', 'title', 'dir'}},
+        url_schemes={'https', 'http', 'mailto', 'tel'}, link_rel=None)
     nav = ''.join(f'<a href="{prefix}{r}"' + (' aria-current="page"' if r == route else '') + f'>{icon("home" if not r else "file")}<span>{escape(l)}</span></a>' for _, r, l, *_ in PAGES)
     title = SITE if not route else f'{label} | {SITE}'
     verification = '<meta name="naver-site-verification" content="b6bf4207e18836b0b3e695055bd3de8d4eaaf254">' if not route else ''
@@ -155,28 +150,42 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
 </div></main>
 </body></html>
 '''
+    documents = {src: r for src, r, *_ in PAGES}
+    documents['site/privacy.md'] = 'privacy/'
+    routes = {'/' + r.rstrip('/'): r for r in documents.values()}
+    routes['/wcc_en'] = 'uidc/en/'
+    hosts = {'selected-ethic.hanso-lee.workers.dev', 'selectedethic.com', 'www.selectedethic.com'}
+    if SITE_URL and not urlsplit(SITE_URL).path:
+        hosts.add(urlsplit(SITE_URL).netloc.lower())
+
     def new_tab(match):
         tag = re.sub(r'\s+(?:target|rel)="[^"]*"', '', match.group(0))
-        href = re.search(r'\bhref="([^"]*)"', tag)
-        target = urlsplit(unescape(href.group(1))) if href else None
-        # Keep navigation on the current host, including during a domain outage.
-        if target and target.scheme in ('http', 'https'):
-            path = target.path
-            if target.netloc.lower() == 'hanso-lee.github.io' and (path == '/selected-ethic' or path.startswith('/selected-ethic/')):
-                path = path[len('/selected-ethic'):]
-            elif target.netloc.lower() not in ('selected-ethic.hanso-lee.workers.dev', 'selectedethic.com', 'www.selectedethic.com'):
-                path = None
-            if path is not None:
-                routes = {'/' + r.rstrip('/'): r for _, r, *_ in PAGES}
-                key = path.rstrip('/') or '/'
-                if key in routes:
-                    url = target._replace(scheme='', netloc='', path=prefix + routes[key]).geturl()
-                    return tag[:href.start(1)] + escape(url, quote=True) + tag[href.end(1):]
-        # Relative links and fragments stay in the current tab. Absolute links
-        # to the configured website origin also stay in the current tab.
-        legacy_internal = target and target.scheme == 'https' and target.netloc.lower() == 'hanso-lee.github.io' and (target.path == '/selected-ethic' or target.path.startswith('/selected-ethic/'))
-        external = target and (target.scheme in ('http', 'https') or target.netloc) and not legacy_internal and (not SITE_URL or target.netloc.lower() != urlsplit(SITE_URL).netloc.lower())
-        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">' if external else tag
+        href = re.search(r'\shref="([^"]*)"', tag)
+        if not href:
+            return tag
+        try:
+            target = urlsplit(unescape(href.group(1)))
+        except ValueError:
+            return tag[:href.start()] + tag[href.end():]
+        host = target.netloc.lower()
+        path = target.path
+        legacy = host == 'hanso-lee.github.io' and (path == '/selected-ethic' or path.startswith('/selected-ethic/'))
+        if legacy:
+            path = path[len('/selected-ethic'):]
+        if legacy or host in hosts:
+            destination = routes.get(path.removesuffix('/index.html').rstrip('/') or '/')
+        elif host == 'github.com' and path.startswith('/hanso-lee/selected-ethic/blob/main/'):
+            destination = documents.get(unquote(path.split('/blob/main/', 1)[1]))
+        elif not host and not target.scheme:
+            destination = documents.get(unquote(path))
+        else:
+            destination = None
+        if destination is not None:
+            url = target._replace(scheme='', netloc='', path=prefix + destination).geturl()
+            return tag[:href.start(1)] + escape(url, quote=True) + tag[href.end(1):]
+        if host and not legacy and host not in hosts:
+            return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+        return tag
     return re.sub(r'<a\b[^>]*>', new_tab, html)
 
 def build():
