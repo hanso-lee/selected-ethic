@@ -126,7 +126,7 @@ The realization of UIDC requires immense cooperation among world citizens. If su
 
 
 - Free to use with attribution: Hanso Lee, *The Selected Ethic*, Appendix “UIDC White Paper”
-- Contact the author: https://selected-ethic.hansolee2022.workers.dev/
+- Contact the author: https://selected-ethic.hanso-lee.workers.dev/
 - This English version is an AI-generated translation of the original Korean text.
 
 ---

@@ -152,7 +152,7 @@ mobile.addEventListener('change', fitBrand);
 document.fonts.ready.then(fitBrand);
 fitBrand();
 async function preferOfficialDomain() {
-  if (location.origin !== 'https://selected-ethic.hansolee2022.workers.dev') return;
+  if (location.origin !== 'https://selected-ethic.hanso-lee.workers.dev') return;
   const key = 'domainRetryAfter';
   try {
     if (Number(sessionStorage.getItem(key)) > Date.now()) return;

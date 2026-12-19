@@ -164,7 +164,7 @@ if (location.hostname === {hostname} && location.protocol === 'https:') {{
             path = target.path
             if target.netloc.lower() == 'hanso-lee.github.io' and (path == '/selected-ethic' or path.startswith('/selected-ethic/')):
                 path = path[len('/selected-ethic'):]
-            elif target.netloc.lower() not in ('selected-ethic.hansolee2022.workers.dev', 'selectedethic.com', 'www.selectedethic.com'):
+            elif target.netloc.lower() not in ('selected-ethic.hanso-lee.workers.dev', 'selectedethic.com', 'www.selectedethic.com'):
                 path = None
             if path is not None:
                 routes = {'/' + r.rstrip('/'): r for _, r, *_ in PAGES}
@@ -194,7 +194,7 @@ def build():
         '  Referrer-Policy: strict-origin-when-cross-origin\n'
         '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n'
         'https://selectedethic.com/*\n'
-        '  Access-Control-Allow-Origin: https://selected-ethic.hansolee2022.workers.dev\n'
+        '  Access-Control-Allow-Origin: https://selected-ethic.hanso-lee.workers.dev\n'
         '  Access-Control-Expose-Headers: X-Selected-Ethic\n'
         '  X-Selected-Ethic: ready\n', encoding='utf-8')
     redirects = ROOT / 'site' / '_redirects'

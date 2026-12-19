@@ -1,4 +1,4 @@
-const backup = 'https://selected-ethic.hansolee2022.workers.dev';
+const backup = 'https://selected-ethic.hanso-lee.workers.dev';
 const domain = 'selectedethic.com';
 let cachedUntil = 0;
 
