@@ -25,7 +25,7 @@ jobs:
         run: |
           from pathlib import Path
 
-          base = "https://selected-ethic.hansolee2022.workers.dev/"
+          base = "https://selected-ethic.hanso-lee.workers.dev/"
           routes = {
               "index.html": "",
               "uidc/en/index.html": "uidc/en/",
