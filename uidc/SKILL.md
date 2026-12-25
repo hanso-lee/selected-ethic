@@ -97,63 +97,49 @@ E = 100 IDC, S = 400 IDC라고 가정합니다.
 > 
 > — *The Great Escape*, Angus Deaton
 
-
 > "Any sufficiently advanced technology is indistinguishable from magic."
 > 
 > — Arthur C. Clarke
 
 The inspiration for this book came from advances in artificial intelligence technology. Although the content of the book diverged significantly from that starting point, some ideas emerged that could be useful in the AI era. One such idea is currency with built-in automated welfare functions. While this might have seemed unrealistic in the past, rapid technological progress now makes it appear within reach.
 
-
 It’s said that 80% of books published in the U.S. sell fewer than 100 copies. The chance of my writing another book soon is slim. This book isn’t trying to present anything groundbreaking; rather, it seeks to explain existing ideas. But I decided to add an Easter egg. If the idea doesn’t interest you, feel free to skip ahead without any loss to the book’s completeness.
 
-
-Here, welfare refers to the minimum guarantee of economic outcomes discussed in Section 9.2. Then, how could we integrate welfare into currency? Imagine we had magic; we could wave a wand crafted from a Hungarian dragon’s tail spike over a wallet, infusing it with magic. Every night at the stroke of midnight, the enchanted wallet would conjure magical money out of thin air. We could create many such wallets and distribute them to everyone. While we’re at it, we might as well give them to people all around the world. There we have it. We’ll call this money UIDC, and its unit IDC, until we come up with a better name. In ancient times, to create UIDC, witches would have been tasked with producing enchanted wallets instead of being hunted and burned. With dragons and witches extinct, we now wield information technology that works almost like magic at our fingertips.
-
+Here, welfare refers to the minimum guarantee of economic outcomes discussed in Section 9.2. Then, how could we integrate welfare into currency? Imagine we had magic; we could wave a wand crafted from a Hungarian dragon’s tail spike over a wallet, infusing it with magic. Every night at the stroke of midnight, the enchanted wallet would conjure magical money out of thin air. We could create many such wallets and distribute them to everyone. While we’re at it, we might as well give them to people all around the world. There we have it. We’ll call this money UIDC (Ʉ) until we come up with a better name. In ancient times, to create UIDC, witches would have been tasked with producing enchanted wallets instead of being hunted and burned. With dragons and witches extinct, we now wield information technology that works almost like magic at our fingertips.
 
 UIDC (Universal Issuance Demurrage Currency, informally Universal Issuance Decay Currency) is a digital currency implemented primarily through computer networks. Fortunately, people have already become accustomed to seeing numbers on screens as money (Section 8.2). Even for myself, using a credit card is much more common than handling cash in daily life. I often check my account balance on my smartphone to see if a credit card payment has gone through, feeling as if I have an invisible wallet. With the relatively long history of internet banking and the rise of cryptocurrencies since 2009, the concept of an electronic wallet no longer feels foreign.
 
-
-UIDC requires two types of electronic wallets. One is a regular wallet, while the other is a citizen wallet, of which each person can have only one. At midnight every day, 1 IDC is issued (created) in each citizen wallet.[^1] To avoid geographical biases in system operation, we could use a neutral time standard, like that of the International Space Station.
+UIDC requires two types of electronic wallets. One is a regular wallet, while the other is a citizen wallet, of which each person can have only one. At midnight every day, Ʉ1 is issued (created) in each citizen wallet.[^1] To avoid geographical biases in system operation, we could use a neutral time standard, like that of the International Space Station.
 
 [^1]: If all wallets generated UIDC, people would create countless wallets to get more money.
 
-If UIDC is issued daily, the amount of money will increase indefinitely, resulting in inflation (a rise in prices) that reduces the currency’s purchasing power. The value of the daily 1 IDC issued would also decline over time. To counteract this, a fixed proportion of money is removed from all wallets each day.[^2] Of course, this proportion must be chosen with great care. Here, just to keep the math simple and easy to remember, let’s say that 0.1% (1/1000) of the balance in every wallet disappears daily. Here’s what happens at midnight (UTC+0) every day:
+If UIDC is issued daily, the amount of money will increase indefinitely, resulting in inflation (a rise in prices) that reduces the currency’s purchasing power. The value of the daily Ʉ1 issued would also decline over time. To counteract this, a fixed proportion of money is removed from all wallets each day.[^2] Of course, this proportion must be chosen with great care. Here, just to keep the math simple and easy to remember, let’s say that 0.1% (1/1000) of the balance in every wallet disappears daily. Here’s what happens at midnight (UTC+0) every day:
 
 [^2]: If some wallets were exempt, people would concentrate their money in those wallets. If a fixed amount disappeared from each wallet instead of a proportion, people would also move their money around; with a progressive rate, they’d disperse it across as many wallets as possible.
 
 Regular wallet: 0.1% of the UIDC balance disappears.
 
-Citizen wallet: 0.1% of the UIDC balance disappears, and 1 IDC is issued.
+Citizen wallet: 0.1% of the UIDC balance disappears, and Ʉ1 is issued.
 
-
-If someone holds 0 IDC before midnight, their balance becomes 1 IDC (0 × 0.999 + 1). Someone with 100 IDC will have 100.9 IDC (100 × 0.999 + 1). 1,000 IDC remains 1,000 IDC (1,000 × 0.999 + 1), while 10,000 IDC reduces to 9,991 IDC (10,000 × 0.999 + 1).[^3]
+If someone holds Ʉ0 before midnight, their balance becomes Ʉ1 (0 × 0.999 + 1). Someone with Ʉ100 will have Ʉ100.9 (100 × 0.999 + 1). Ʉ1,000 remains Ʉ1,000 (1,000 × 0.999 + 1), while Ʉ10,000 reduces to Ʉ9,991 (10,000 × 0.999 + 1).[^3]
 
 [^3]: See the table in The Selected Ethic, p. 275.
 
-
-Those holding less than 1,000 IDC will see their balance increase, while those with more than 1,000 IDC will see it decrease. Looking at the final figures, this appears to be functionally equivalent to treating currency holdings as a measure of ability to pay (Section 9.3), taxing accordingly, and funding welfare programs. Over time, the total balance across all wallets will converge to the number of citizen wallets multiplied by 1,000 IDC.[^4]
+Those holding less than Ʉ1,000 will see their balance increase, while those with more than Ʉ1,000 will see it decrease. Looking at the final figures, this appears to be functionally equivalent to treating currency holdings as a measure of ability to pay (Section 9.3), taxing accordingly, and funding welfare programs. Over time, the total balance across all wallets will converge to the number of citizen wallets multiplied by Ʉ1,000.[^4]
 
 [^4]: See the proof in The Selected Ethic, p. 276.
 
-
 Readers may recognize similarities to the negative income tax proposed by Milton Friedman or the basic income plan from 2020 U.S. Democratic presidential candidate Andrew Yang. Many ideas similar to UIDC exist, differing in specific implementation details. Even the concept of decreasing money was proposed around 100 years ago by businessman Silvio Gesell, who called it "Freigeld."
-
 
 Applying this system to today’s cash-based currency would be highly cumbersome. Imagine hiring a vast number of civil servants to track everyone’s cash holdings daily and imposing taxes. Administrative costs (Section 9.1) would soar, and people would evade taxes by hiding cash from inspectors.
 
-
 In contrast, UIDC has no corresponding physical form, and the disappearance of currency happens automatically at the designated time, making it unavoidable. Recall the content in Section 8.5. The money someone earns from selling goods is retained as their property, which is used for reinvestment in capital or to purchase other goods. The disappearing nature of UIDC, combined with people's profit motives (Section 8.2), will minimize the time money is held, stimulating investment and consumption. Not using money leads to loss, as retained funds diminish. In the case of UIDC, we might observe a new phase of money that, like superfluid helium flowing up the walls and spilling out of its container, escapes the liquidity trap even in deflation.
-
 
 In medieval France, feudal lords (Seigneurs) issued currency. From this practice comes the term "seigniorage," which refers to the profit a government earns by issuing currency. For example, if the cost of printing a one-dollar bill (100 cents) is 10 cents, the remaining 90 cents (100-10) is the seigniorage the government retains. UIDC effectively returns the right to issue currency to citizens, enabling them to mint currency equally and claim seigniorage. With issuance and decay managed automatically through technology, opportunities for government corruption (Section 7.3) and administrative costs are minimized.
 
-
 I’d be pleased if UIDC merely served as a spark for other innovative ideas. In fact, if UIDC were realized precisely as described here, I’d be more worried than enthusiastic. Preventing potential chaos requires thorough research, examination, and preparation of supplementary measures, with particular attention to setting an appropriate decay rate and addressing issues like privacy, power outages, and other emergencies. Let’s discuss a few considerations here.
 
-
 A first criticism might be that the world isn’t unified enough to share a single currency. According to the Optimal Currency Area theory, the advantages of using a common currency increase with economic and political integration and freedom of exchange. Thus, the benefits of UIDC should grow as global interactions and integration increase.
-
 
 Frankly speaking, suggesting the use of UIDC worldwide is largely an exercise in imagination.[^5] In practical terms, the most plausible scenario is its introduction as a parallel currency within a country already politically unified. Even if it were to be implemented internationally, it would only be feasible among countries that are already well-integrated—namely, the major advanced countries with established structures that facilitate cooperation and where active exchange and collaboration are already taking place (Section 9.4). The value of money ultimately comes from the productivity of those who receive it (Section 8.2). For UIDC to have a greater welfare effect, in other words, for the UIDC issued daily from citizen wallets to hold more value, it needs to be adopted as legal tender (Section 8.4) in major advanced countries with high productivity built on accumulated capital (Section 8.1).
 
@@ -163,53 +149,41 @@ Once UIDC is designated as legal tender in major advanced countries, people in o
 
 [^6]: If this expansion does not occur, demand for migration to advanced countries to receive welfare benefits would surge. If it does, such demand would likely decline from current levels.
 
-There are also various technical considerations. UIDC can be implemented using existing client-server structures or by adopting distributed ledger technology that is popular these days. Additionally, taking advantage of digital currency allows for setting minimal units down to the decimal. For instance, we could use 1 mIDC (0.001 IDC) as the smallest unit, and if the currency's purchasing power increases, we could switch to 1 μIDC (0.000001 IDC). To avoid system overload, a small transaction fee could be set for each transfer, or it could be removed if processing capacity becomes sufficient. In the long run, we may need to adopt Barycentric Dynamical Time (TDB) to prevent the emergence of a relativistic demurrage haven.
-
+There are also various technical considerations. UIDC can be implemented using existing client-server structures or by adopting distributed ledger technology that is popular these days. Additionally, taking advantage of digital currency allows for setting minimal units down to the decimal. For instance, we could use mɄ1 (Ʉ0.001) as the smallest unit, and if the currency's purchasing power increases, we could switch to μɄ1 (Ʉ0.000001). To avoid system overload, a small transaction fee could be set for each transfer, or it could be removed if processing capacity becomes sufficient. In the long run, we may need to adopt Barycentric Dynamical Time (TDB) to prevent the emergence of a relativistic demurrage haven.
 
 A daily (24-hour) issuance and destruction cycle seems appropriate. If this cycle is too long (for example, one year), transactions and transfers may surge as the expiration time approaches, creating system overload.[^7] On the other hand, if the cycle is too short (for example, one minute), this can lead to a heavy system load and complicated calculations that confuse users. According to the rule of threes, humans can survive about 3 minutes without air, 3 days without water, and 3 weeks without food. Therefore, to allow people to buy essential items like drinking water during emergencies, a cycle within three days seems appropriate. A day is a common time unit for contracts (Section 8.4), making it less confusing for people and, most importantly, very intuitive.
 
 [^7]: A longer cycle can also benefit those who seek to appropriate other people's seigniorage, as they would need to make fewer rounds of intimidation and collection, thereby reducing costs.
 
-What would a world where UIDC is successfully established look like? The value of UIDC as money is proportional to users' productivity (Section 8.2). Moreover, with repeated innovations and technological development (Section 8.3), humanity's productivity has been improving at an astonishing rate and continues to do so. As we have seen, the total balance of UIDC will converge to the number of users × 1,000 IDC. Assuming factors such as the velocity of money remain stable, as the average production per person grows, the purchasing power of UIDC will rise, leading to deflation (drop in prices) in the long run. Since the total amount of money is fixed, the more goods are produced, the more goods can be purchased with the same amount of money.
+What would a world where UIDC is successfully established look like? The value of UIDC as money is proportional to users' productivity (Section 8.2). Moreover, with repeated innovations and technological development (Section 8.3), humanity's productivity has been improving at an astonishing rate and continues to do so. As we have seen, the total balance of UIDC will converge to the number of users × Ʉ1,000. Assuming factors such as the velocity of money remain stable, as the average production per person grows, the purchasing power of UIDC will rise, leading to deflation (drop in prices) in the long run. Since the total amount of money is fixed, the more goods are produced, the more goods can be purchased with the same amount of money.
 
-
-One advantage of UIDC is that once its purchasing power exceeds a certain level, there is no need to provide users with additional equipment (like internet-connected smartphones) for using UIDC. Let’s say the value of 1 IDC reaches 1 US dollar. Even a person without income could spend about $30 a month with this. This is manageable with an inexpensive smartphone and minimal internet access. They might spend nearly all of the UIDC issued from their wallet on smartphone maintenance, but the productivity of someone who can access the internet and make transfers would far surpass that of someone who cannot, becoming significant capital (Section 8.1). It would provide a tool to access the vast amount of information and useful models humanity has accumulated, as well as a convenient means of transaction.
-
+One advantage of UIDC is that once its purchasing power exceeds a certain level, there is no need to provide users with additional equipment (like internet-connected smartphones) for using UIDC. Let’s say the value of Ʉ1 reaches 1 US dollar. Even a person without income could spend about $30 a month with this. This is manageable with an inexpensive smartphone and minimal internet access. They might spend nearly all of the UIDC issued from their wallet on smartphone maintenance, but the productivity of someone who can access the internet and make transfers would far surpass that of someone who cannot, becoming significant capital (Section 8.1). It would provide a tool to access the vast amount of information and useful models humanity has accumulated, as well as a convenient means of transaction.
 
 However, this includes the hope that internet access will be possible from anywhere on Earth. Fortunately, the outlook for this hope is quite optimistic. First, UIDC is expected to increase the willingness to pay for internet access in all human habitats (excluding closed countries), creating incentives for producers to enter the market and offer services (Section 8.5) and to develop related technologies (Section 8.3). Furthermore, humanity's technology has reached a level where it can provide internet access across the entire surface of the Earth. Right now, top IT entrepreneurs are eagerly entering the low-orbit satellite internet market, and satellite antennas have become small enough to fit in a bag. Similarly, solar panels and batteries, also portable, can provide the power needed to run the antenna and smartphone. Soon, it will be possible to access the internet from any place with a view of the sky.
 
-
-If the value of 1 IDC rises to around $5, extreme poverty will disappear. In 2025, the World Bank, a UN agency, updated the international poverty line (the threshold for extreme poverty) to $3 per day (2021 PPP).[^8] According to estimates from 2022, about 838 million people worldwide lived in extreme poverty. If $5 worth of UIDC is issued daily from citizen wallets, even if about $1 is used for smartphone maintenance, over $3 would remain, thereby solving extreme poverty. This money could be used by poor people to buy essentials and increase their productivity, breaking the cycle of poverty (Section 9.2).
+If the value of Ʉ1 rises to around $5, extreme poverty will disappear. In 2025, the World Bank, a UN agency, updated the international poverty line (the threshold for extreme poverty) to $3 per day (2021 PPP).[^8] According to estimates from 2022, about 838 million people worldwide lived in extreme poverty. If $5 worth of UIDC is issued daily from citizen wallets, even if about $1 is used for smartphone maintenance, over $3 would remain, thereby solving extreme poverty. This money could be used by poor people to buy essentials and increase their productivity, breaking the cycle of poverty (Section 9.2).
 
 [^8]: For reference, all other dollar amounts mentioned in this appendix will be expressed in constant 2021 U.S. dollars.
 
 Of course, UIDC will not only bring positive results. In regions where the government fails to fulfill its role, people may need to establish self-defense groups to protect their property, like in the riverside village story in Section 9.3. Even with my limited imagination, I can envision scenarios where violent groups exploit other people's seigniorage, or where orphanages focus more on siphoning off seigniorage than on caring for children—even going so far as to conceal the tragic deaths of those in poor facilities. The choice to implement UIDC will create a world filled with both positive and negative outcomes (Section 2.2). Nevertheless, if a genius nurtured under the UIDC system generates significant positive externalities on an international scale (Section 9.4), then it would not be a losing investment for citizens of major advanced countries who see a larger amount of money disappear because they have more of it.
 
-
 So, what does UIDC have to do with artificial intelligence? Producers use factors of production like land, labor, and capital to create goods (Section 8.1). In doing so, producers develop technology and innovate to reduce or substitute the input factors (Section 8.3). Yes, labor is one of those substitute factors. For example, before recording technology existed, a singer had to perform every time a transaction occurred, but now they can record a song once and sell it many times without singing again. People can carry 1,000 songs in their pockets. Humanity has continually sought to produce more goods with less effort and labor. Many jobs have disappeared from history in this process, while new ones have emerged. The fact that comput-er was originally the name of a job has become a topic of casual conversation.
-
 
 The issue is that people are finding it increasingly difficult to cope with the rapid pace of innovation. This applies to both the speed at which innovations spread and the frequency with which they occur. Highly advanced transportation and communication systems are integrating the world into a single market, which in turn accelerates the spread of innovations (Section 8.3). Innovations that emerge anywhere in the world today can reach other continents within months through trade (Section 9.4) and communication networks. Moreover, since most countries are now part of international treaties protecting patent rights (Section 9.4), people no longer need to redundantly develop inventions that have already been created in other countries (Section 9.1).
 
-
 Above all, science is a foundational field of study with low excludability (Section 9.1). Through language (Section 2.4), transportation, and communication, people around the world share the latest scientific knowledge, collaborate on research, publish findings simultaneously, and then share those results once more. Once shared, these useful scientific theories form the basis for new advancements in engineering and technology (Section 2.5), and advanced technologies enable more sophisticated scientific experiments and validations. Thus, technology develops on the foundation of accumulated knowledge and skills, accelerating at an exponential rate, much like compound interest. It took about 2,000 years for the Bronze Age (around 3300 BCE) to transition into the Iron Age (around 1200 BCE), but less than a century passed from the Wright brothers’ development of powered flight (1903) to Apollo 11 sending humans to the moon (1969).
-
 
 The integrated market and shared scientific knowledge lead to increasingly frequent instances of creative destruction (Section 8.3) and, as a result, to technological unemployment (Section 9.2). In such cases, an oppressive government might attempt to prevent technological unemployment by restricting private-sector innovation and productivity improvements. For instance, banning the playback of recorded music would reduce singers' productivity, thereby creating more work opportunities. The stated legislative purpose (Section 7.1) might be to prevent noise from excessive playback or to suggest that unrestricted access to music diminishes its emotional impact. As the 19th-century economist Frédéric Bastiat pointed out, cutting off everyone’s right hand would effectively create more jobs.
 
-
 If we want to continue enjoying the benefits of innovation while preventing people from falling into cycles of economic hardship, one approach could be to utilize welfare systems like those in the Meta-Advanced Country. A well-designed welfare system can support citizens facing technological unemployment in their search for new job opportunities (Section 9.2). It would be interesting to observe which types of countries—those that restrict innovation, those that implement welfare systems, or those that take no action against technological unemployment—will remain as future advanced countries (the countries people want to live in).
-
 
 Artificial intelligence is merely an extension of this massive trend. However, what worries people is that this time, the range of jobs that could be replaced might expand to include everything humans can do. This means that in every field, the cost of human labor will become more expensive than the cost of purchasing or renting a robot that can replace it. Let's call this technological humanity unemployment. Producers looking to reduce production costs (Section 8.3) will use robots to create goods, while consumers wanting to buy goods at lower prices (Section 8.2) will purchase items produced by robots. Consequently, those who cannot own or rent robots will find it difficult to participate in transactions within the market. First, they will be excluded from the market as producers, and there will be no new market for them to enter as producers. Since they can't earn money to consume, they will soon be excluded from the market as consumers as well. Thus, a tragic irony arises; humanity has the ability to produce goods without the burdens of labor, yet this potential remains untapped.
 
-
-When the value of 1 IDC is around $50, there will likely be people who are satisfied not to work while consuming $50 worth of goods daily.[^9] These are individuals who perceive the pain of additional labor to be greater than the utility gained from extra income. At $500, a few workaholics might still want to work for pay. As Joseph Schumpeter, mentioned in Section 8.3, said, "unemployment would lose practically all its terror if the private life of the unemployed were not seriously affected by their unemployment."
+When the value of Ʉ1 is around $50, there will likely be people who are satisfied not to work while consuming $50 worth of goods daily.[^9] These are individuals who perceive the pain of additional labor to be greater than the utility gained from extra income. At $500, a few workaholics might still want to work for pay. As Joseph Schumpeter, mentioned in Section 8.3, said, "unemployment would lose practically all its terror if the private life of the unemployed were not seriously affected by their unemployment."
 
 [^9]: Even today, the well-off often keep themselves busy with all sorts of unpaid activities, which are called hobbies (Section 8.1).
 
-It is impossible to predict precisely when and how any innovation will occur (Section 9.2), including technological humanity unemployment. Another advantage of UIDC is that it removes the need to predict the timing and impact of various innovations. As we have seen, the purchasing power of UIDC is automatically linked to humanity's total production of goods. If the value of 1 IDC rises to $500 while the number of workers declines, leaving only a very few, it would indicate that goods worth at least the population × $500 are being produced by those remaining workers and consumed daily. By definition, utility comes not from labor but from the consumption of final goods (Section 8.1).
-
+It is impossible to predict precisely when and how any innovation will occur (Section 9.2), including technological humanity unemployment. Another advantage of UIDC is that it removes the need to predict the timing and impact of various innovations. As we have seen, the purchasing power of UIDC is automatically linked to humanity's total production of goods. If the value of Ʉ1 rises to $500 while the number of workers declines, leaving only a very few, it would indicate that goods worth at least the population × $500 are being produced by those remaining workers and consumed daily. By definition, utility comes not from labor but from the consumption of final goods (Section 8.1).
 
 The realization of UIDC requires immense cooperation among world citizens. If successful, it will constantly provide us with economic opportunities and serve as a useful tool to combat extreme poverty and the unpredictable threat of technological unemployment.
 
@@ -233,28 +207,27 @@ The realization of UIDC requires immense cooperation among world citizens. If su
 
 미국에서 출판되는 책 중 80%는 100부가 채 팔리지 않는다는 이야기가 있다. 내가 근시일 안에 다시 책을 쓸 수 있는 행운은 요원해 보인다. 이 책의 주제는 무언가 새로운 것을 제시하기보다는 지금 있는 것을 설명해 보는 것이지만, 나는 어울리지 않는 쿠키 영상(Credit cookie)을 너저분하게 덧붙이기로 했다. 위 아이디어에 관심이 동하지 않았다면, 마저 읽지 않더라도 책의 완결성을 해치지 않을 것이다.
 
-여기에서 복지란 9.2장에서 살펴본 최저한의 경제적 결과 보장을 말한다. 그렇다면 어떻게 화폐에 복지 기능을 넣을 수 있을까? 마법을 쓸 수 있다고 상상해 보자. 헝가리산 용의 꼬리 가시로 만든 지팡이를 휘둘러 지갑에 마법을 건다. 매일 밤 12시 종이 울리면 마법 돈이 짜잔 생기는 마법이다. 이제 같은 마법 지갑을 여러 개 만들어 전 국민에게 나누어 준다. 기왕 마법을 쓰는 김에 전 세계 사람들에게 나누어 줄 수도 있겠다. 완성이다. 더 멋들어진 이름이 생각나기 전까지, 돈의 이름은 UIDC, 단위는 IDC라고 해 두자. 먼 옛날 UIDC를 만들기 위해서는 사냥한 마녀를 화형 시킬 것이 아니라 마법 지갑 생산에 동원해야 했을 것이다. 용과 마녀가 멸종한 오늘날, 우리에게는 마법 같은 정보 기술이 있다.
+여기에서 복지란 9.2장에서 살펴본 최저한의 경제적 결과 보장을 말한다. 그렇다면 어떻게 화폐에 복지 기능을 넣을 수 있을까? 마법을 쓸 수 있다고 상상해 보자. 헝가리산 용의 꼬리 가시로 만든 지팡이를 휘둘러 지갑에 마법을 건다. 매일 밤 12시 종이 울리면 마법 돈이 짜잔 생기는 마법이다. 이제 같은 마법 지갑을 여러 개 만들어 전 국민에게 나누어 준다. 기왕 마법을 쓰는 김에 전 세계 사람들에게 나누어 줄 수도 있겠다. 완성이다. 더 멋들어진 이름이 생각나기 전까지, 명칭은 UIDC(Ʉ)라고 해 두자. 먼 옛날 UIDC를 만들기 위해서는 사냥한 마녀를 화형 시킬 것이 아니라 마법 지갑 생산에 동원해야 했을 것이다. 용과 마녀가 멸종한 오늘날, 우리에게는 마법 같은 정보 기술이 있다.
 
 UIDC(보편적 발행 감가 화폐, Universal Issuance Demurrage Currency, 비공식적으로는 Universal Issuance Decay Currency)는 기본적으로 컴퓨터 통신을 이용해 구현되는 디지털 통화다. 다행스럽게도 조금만 익숙해지면, 사람들은 별 무리 없이 모니터에 나타나는 숫자를 돈으로 이용할 수 있다는 것이 밝혀진 상태다(8.2장). 나부터도 일상생활에서 지폐나 동전보다 신용카드를 사용하는 경우가 훨씬 많다. 그리고 신용카드 대금이 지불된 것을 확인하기 위해 스마트폰으로 은행 계좌의 잔액을 조회하곤 한다. 마치 형체가 없는 돈과 지갑을 가진 느낌이다. 비교적 역사가 긴 인터넷 뱅킹에다, 2009년 등장해 인기를 끈 암호화폐 덕분에 전자 지갑이라는 개념도 더 이상 생소하지 않게 되었다.
 
-UIDC에는 두 종류의 (전자) 지갑이 필요하다. 하나는 일반 지갑이고 하나는 한 사람이 한 개만 가질 수 있는, 이를테면 시민 지갑이다. 매일 밤 12시가 되면 각 시민 지갑에는 1 IDC가 생성(발행)된다.[^ㄱ] 추가로 시스템 운영에 지리적 편애가 있다는 오해를 피하고자 국제우주정거장 등의 시간대를 기준으로 삼을 수도 있겠다.
+UIDC에는 두 종류의 (전자) 지갑이 필요하다. 하나는 일반 지갑이고 하나는 한 사람이 한 개만 가질 수 있는, 이를테면 시민 지갑이다. 매일 밤 12시가 되면 각 시민 지갑에는 Ʉ1이 생성(발행)된다.[^ㄱ] 추가로 시스템 운영에 지리적 편애가 있다는 오해를 피하고자 국제우주정거장 등의 시간대를 기준으로 삼을 수도 있겠다.
 
 [^ㄱ]: 만약 모든 지갑에서 UIDC가 발행된다면 사람들은 마구잡이로 지갑을 만들어 더 많은 돈을 얻으려 할 것이다.
 
-이런 식으로 매일 UIDC가 발행되면 돈의 양이 무한정 늘어나므로 화폐의 구매력이 떨어지는(물가가 오르는) 인플레이션이 발생할 것이다. 각 시민 지갑에서 발행되는 1 IDC의 가치도 시간이 갈수록 작아진다. 이를 방지하기 위해 매일 일정 비율의 돈을 모든 지갑에서 소멸시킨다.[^ㄴ] 물론 이 비율은 신중히 결정되어야 할 것이다. 여기에서는 오로지 계산과 기억의 편의를 위해 매일 1,000분의 1(0.1%)이 사라진다고 하자. 여기까지 정리해 보면 매일 밤 12시(UTC+0), 다음과 같은 일이 일어난다.
+이런 식으로 매일 UIDC가 발행되면 돈의 양이 무한정 늘어나므로 화폐의 구매력이 떨어지는(물가가 오르는) 인플레이션이 발생할 것이다. 각 시민 지갑에서 발행되는 Ʉ1의 가치도 시간이 갈수록 작아진다. 이를 방지하기 위해 매일 일정 비율의 돈을 모든 지갑에서 소멸시킨다.[^ㄴ] 물론 이 비율은 신중히 결정되어야 할 것이다. 여기에서는 오로지 계산과 기억의 편의를 위해 매일 1,000분의 1(0.1%)이 사라진다고 하자. 여기까지 정리해 보면 매일 밤 12시(UTC+0), 다음과 같은 일이 일어난다.
 
 [^ㄴ]: 만약 돈이 소멸되지 않는 지갑이 있다면 사람들은 가진 돈을 모두 그 지갑에 몰아넣을 것이다. 또한, 일정 비율이 아니라 일정 금액이 각 지갑에서 소멸한다면 이번에도 한 지갑에 돈을 몰아넣는 일이 발생할 것이고, 누진적인 비율로 소멸한다면 반대로 가능한 한 많은 지갑으로 분산시킬 것이다.
 
 일반 지갑: 보유한 UIDC의 0.1%가 소멸한다.
 
-시민 지갑: 보유한 UIDC의 0.1%가 소멸하고, 1 IDC가 발행된다.
+시민 지갑: 보유한 UIDC의 0.1%가 소멸하고, Ʉ1이 발행된다.
 
-
-자정 직전 보유한 지갑을 모두 합해 0 IDC를 가진 사람의 잔고는 1 IDC(0×0.999+1)가 된다. 100 IDC를 가지고 있던 사람의 잔고는 100.9 IDC(100×0.999+1)가 된다. 1,000 IDC는 1,000 IDC(1000×0.999+1) 그대로, 10,000 IDC는 9,991 IDC(10000×0.999+1)가 된다.[^ㄷ]
+자정 직전 보유한 지갑을 모두 합해 Ʉ0을 가진 사람의 잔고는 Ʉ1(0×0.999+1)이 된다. Ʉ100을 가지고 있던 사람의 잔고는 Ʉ100.9(100×0.999+1)가 된다. Ʉ1,000은 Ʉ1,000(1000×0.999+1) 그대로, Ʉ10,000은 Ʉ9,991(10000×0.999+1)이 된다.[^ㄷ]
 
 [^ㄷ]: 표는 『선택된 윤리』 p.275를 참고
 
-1,000 IDC를 기준으로 그보다 적게 가진 사람은 잔고가 늘어나고, 많이 가진 사람은 잔고가 줄어드는 것을 볼 수 있다. 숫자만 놓고 보면 마치 화폐의 보유를 담세력(9.3장)으로 보고 세금을 부과해, 그 세금으로 복지제도를 운영하는 것과 기능적으로 동등하다. 덧붙여, 오랫동안 같은 과정이 반복되면 모든 지갑의 총 잔고는 사용 인구(시민 지갑의 개수)×1,000 IDC로 수렴할 것이다.[^ㄹ]
+Ʉ1,000을 기준으로 그보다 적게 가진 사람은 잔고가 늘어나고, 많이 가진 사람은 잔고가 줄어드는 것을 볼 수 있다. 숫자만 놓고 보면 마치 화폐의 보유를 담세력(9.3장)으로 보고 세금을 부과해, 그 세금으로 복지제도를 운영하는 것과 기능적으로 동등하다. 덧붙여, 오랫동안 같은 과정이 반복되면 모든 지갑의 총 잔고는 사용 인구(시민 지갑의 개수)×Ʉ1,000으로 수렴할 것이다.[^ㄹ]
 
 [^ㄹ]: 증명은 『선택된 윤리』 p.276을 참고
 
@@ -278,19 +251,19 @@ UIDC에는 두 종류의 (전자) 지갑이 필요하다. 하나는 일반 지�
 
 [^ㅂ]: 확대되지 않는다면, 복지 수급 목적의 선진국행 이민 수요가 급증할 것이다. 확대된다면, 현재보다 수요 감소가 예상된다.
 
-이외에도 다양한 기술적 고려사항이 존재한다. UIDC의 구현에는 기존의 클라이언트-서버 구조를 이용할 수도 있고, 최근 유행하는 분산원장기술을 도입할 수도 있다. 또한, 디지털 통화의 이점을 살려 필요한 만큼 소수점 아래로 최소 단위를 설정할 수 있을 것이다. 예를 들어, 1 mIDC(0.001 IDC)를 최소 단위로 사용하다가, 화폐 구매력이 커지면 1 μIDC(0.000001 IDC)로 변경하는 식이다. 이외에 시스템의 부하를 막기 위해 소액의 송금 수수료를 설정하거나, 처리능력이 충분해지면 폐지할 수도 있다. 장기적으로는 상대론적 감가 회피를 방지하기 위해 태양계 질량중심 역학시(TDB)를 도입해야할지도 모른다.
+이외에도 다양한 기술적 고려사항이 존재한다. UIDC의 구현에는 기존의 클라이언트-서버 구조를 이용할 수도 있고, 최근 유행하는 분산원장기술을 도입할 수도 있다. 또한, 디지털 통화의 이점을 살려 필요한 만큼 소수점 아래로 최소 단위를 설정할 수 있을 것이다. 예를 들어, mɄ1(Ʉ0.001)을 최소 단위로 사용하다가, 화폐 구매력이 커지면 μɄ1(Ʉ0.000001)로 변경하는 식이다. 이외에 시스템의 부하를 막기 위해 소액의 송금 수수료를 설정하거나, 처리능력이 충분해지면 폐지할 수도 있다. 장기적으로는 상대론적 감가 회피를 방지하기 위해 태양계 질량중심 역학시(TDB)를 도입해야할지도 모른다.
 
 발행・소멸 주기는 하루(24시간)가 적당해 보인다. 이 주기가 너무 길면(예컨대 1년), 마치 뜨거운 감자를 떠넘기듯 소멸 시각이 임박한 때 거래와 송금이 급증해 시스템에 부하를 줄 것이다.[^ㅅ] 반대로 주기가 너무 짧으면(예컨대 1분), 이 또한 시스템의 부하가 크고 계산이 복잡해져 사람들의 혼동이 클 것이다. 333생존법칙에 따르면 인간은 공기 없이 3분, 물 없이 3일, 음식 없이 3주 정도 생존할 수 있다고 한다. 재해 등 위급 상황에 사람들이 식수 같은 필수재(9.2장)를 구매할 수 있도록, 발행・소멸 주기는 3일 이내에서 결정되는 것이 적절해 보인다. 이때 하루는 가장 흔한 계약(8.4장)의 시간 단위로써 사람들의 혼동이 덜하고, 무엇보다 매우 직관적이다.
 
 [^ㅅ]: 또한, 긴 주기는 다른 사람의 세뇨리지를 착취하려는 불한당에게 유리하다. 발행주기가 길면 협박과 수금을 하고 돌아다니는 일을 더 가끔씩만 해도 되므로, 그 비용이 덜 든다.
 
-UIDC가 성공적으로 자리 잡은 세상은 어떤 모습일까? 화폐로써 UIDC의 가치는 사용자들의 생산성에 비례한다(8.2장). 그리고 반복되는 혁신과 기술 개발(8.3장)로 인류의 생산성은 놀라운 속도로 향상되었고, 되고 있다. 이때 UIDC의 총 잔고는 사용 인구×1,000 IDC로 수렴하므로, (화폐유통속도 등이 안정적이라고 가정하면) 장기적으로 1인당 평균 재화 생산량이 증가함에 따라 화폐의 구매력이 높아지는(물가가 낮아지는) 디플레이션이 발생할 것이다. 돈의 총량이 정해져 있으므로 재화가 많이 생산될수록 같은 금액으로 살 수 있는 재화가 많아지는 것이다.
+UIDC가 성공적으로 자리 잡은 세상은 어떤 모습일까? 화폐로써 UIDC의 가치는 사용자들의 생산성에 비례한다(8.2장). 그리고 반복되는 혁신과 기술 개발(8.3장)로 인류의 생산성은 놀라운 속도로 향상되었고, 되고 있다. 이때 UIDC의 총 잔고는 사용 인구×Ʉ1,000으로 수렴하므로, (화폐유통속도 등이 안정적이라고 가정하면) 장기적으로 1인당 평균 재화 생산량이 증가함에 따라 화폐의 구매력이 높아지는(물가가 낮아지는) 디플레이션이 발생할 것이다. 돈의 총량이 정해져 있으므로 재화가 많이 생산될수록 같은 금액으로 살 수 있는 재화가 많아지는 것이다.
 
-UIDC의 장점 중 하나는, 그 구매력이 어떤 수준을 넘어서면 UIDC 사용에 필요한 장비(인터넷에 연결된 스마트폰)를 사용자들에게 따로 보급하거나 할 필요가 없다는 것이다. 1 IDC의 가치가 1 미국 달러에 이르렀다고 하자. 이것으로 소득이 없는 사람도 한 달에 약 30달러를 쓸 수 있다. 저렴한 스마트폰과 최소한의 인터넷 접속을 유지할 수 있는 정도다. 지갑에서 발행된 UIDC를 거의 다 스마트폰 유지에 지출해야겠지만, 인터넷에 접속하고 송금이 가능한 사람은 그렇지 못한 사람과 비교가 무색한 생산성을 지닌다는 점에서 커다란 자본(8.1장)이 된다. 인류가 지금껏 쌓아온 수많은 정보와 유용한 모델에 접근할 수 있는 도구이자 편리한 거래수단을 얻는 것이다.
+UIDC의 장점 중 하나는, 그 구매력이 어떤 수준을 넘어서면 UIDC 사용에 필요한 장비(인터넷에 연결된 스마트폰)를 사용자들에게 따로 보급하거나 할 필요가 없다는 것이다. Ʉ1의 가치가 1 미국 달러에 이르렀다고 하자. 이것으로 소득이 없는 사람도 한 달에 약 30달러를 쓸 수 있다. 저렴한 스마트폰과 최소한의 인터넷 접속을 유지할 수 있는 정도다. 지갑에서 발행된 UIDC를 거의 다 스마트폰 유지에 지출해야겠지만, 인터넷에 접속하고 송금이 가능한 사람은 그렇지 못한 사람과 비교가 무색한 생산성을 지닌다는 점에서 커다란 자본(8.1장)이 된다. 인류가 지금껏 쌓아온 수많은 정보와 유용한 모델에 접근할 수 있는 도구이자 편리한 거래수단을 얻는 것이다.
 
 다만, 여기에는 지구 어디서든 인터넷에 접속 가능해야 한다는 희망 사항이 포함되어 있다. 다행스럽게도 이 희망 사항의 전망은 꽤나 희망적이다. 우선 UIDC는 (폐쇄적 국가를 제외한) 인간의 모든 거주지에서 인터넷 접속에 대한 지불용의(8.2장)를 증가시켜, 생산자들이 시장에 진입해 서비스를 제공하고(8.5장) 관련 기술을 개발(8.3장)할 유인을 만든다. 게다가 이미 인류의 기술은 지구 표면 전체에 인터넷을 제공할 수 있는 수준에 다다라 있다. 이 문장을 쓰고 있는 지금 당장, 내로라하는 IT 기업가들이 저궤도 위성 인터넷 시장에 앞다투어 진입하고 있으며, 위성 안테나는 가방에 들어갈 정도로 작아졌다. 마찬가지로 가방에 들어가는 크기의 태양광 패널과 배터리에서는 안테나와 스마트폰을 구동할 전력을 얻을 수 있다. 머지않아 하늘이 보이는 곳이라면 어디든지 인터넷에 접속할 수 있게 될 것이다.
 
-1 IDC의 가치가 5달러까지 오르면 절대적 빈곤이 사라진다. 2025년, 유엔 전문 기구인 세계은행은 절대적 빈곤의 기준이 되는 국제 빈곤선(International poverty line)을 하루 3달러[^ㅇ]로 갱신했다. 2022년 추정에 따르면, 세계적으로 약 8억 3,800만 명 정도가 절대적 빈곤에 처한 상태다. 시민 지갑에서 매일 5달러어치 UIDC가 발행된다면, 그중 1달러 정도 스마트폰 유지에 사용한다고 해도 3달러 넘게 남아 절대적 빈곤이 해결된다. 이것은 가난한 사람들이 필수재를 구입하고 생산성을 높여 경제적 악순환을 벗어나는 데 사용될 수 있다(9.2장).
+Ʉ1의 가치가 5달러까지 오르면 절대적 빈곤이 사라진다. 2025년, 유엔 전문 기구인 세계은행은 절대적 빈곤의 기준이 되는 국제 빈곤선(International poverty line)을 하루 3달러[^ㅇ]로 갱신했다. 2022년 추정에 따르면, 세계적으로 약 8억 3,800만 명 정도가 절대적 빈곤에 처한 상태다. 시민 지갑에서 매일 5달러어치 UIDC가 발행된다면, 그중 1달러 정도 스마트폰 유지에 사용한다고 해도 3달러 넘게 남아 절대적 빈곤이 해결된다. 이것은 가난한 사람들이 필수재를 구입하고 생산성을 높여 경제적 악순환을 벗어나는 데 사용될 수 있다(9.2장).
 
 [^ㅇ]: 2021년 PPP 기준. 그 외에 이 부록에 언급된 모든 달러는 2021년 기준의 실질 미국 달러로 하자.
 
@@ -308,11 +281,11 @@ UIDC의 장점 중 하나는, 그 구매력이 어떤 수준을 넘어서면 UID
 
 인공지능은 이 거대한 추세의 연장(延長)에 불과하다. 다만, 사람들이 우려하는 점은 이번에는 대체되는 일거리의 범주가 ‘인간이 할 수 있는 모든 일’까지 확대될지도 모른다는 것이다. 모든 분야에서 인간 노동의 가격이 그것을 대체할 로봇을 구입, 임대하는 비용보다 비싸진다는 뜻이다. 이것을 기술적 인류 실업이라고 부르자. 생산 비용을 줄이려는 생산자들(8.3장)은 로봇을 투입해 재화를 생산할 것이고, 재화를 더 싸게 사려는 소비자들(8.2장)은 로봇이 생산한 재화를 구입할 것이다. 그렇다면 로봇을 소유, 임대하지 못하는 사람들은 시장에서의 거래에 참여하기 어렵게 된다. 우선 자신이 생산자인 시장에서 퇴출되는데, 생산자로서 새로 진입할 수 있는 시장도 없다. 소비할 돈을 벌지 못하니 곧 소비자로서의 시장에서도 퇴출된다. 인류 전체가 소비할 재화를 노동의 고통 없이 생산할 능력을 갖추었다는 바로 그 이유로, 그 능력이 사용되지 못하는 우스꽝스러운 비극이 일어나는 것이다.
 
-1 IDC의 가치가 50달러쯤 되면, 매일 50달러어치 재화를 소비하는 데 만족해 일하지 않는 사람들이 제법 생길 것이다.[^ㅈ] 추가적인 소득으로 얻는 효용보다 추가적인 노동이 주는 고통이 더 크다고 판단한 사람들이다. 500달러라면 몇몇 일 중독자들이나 급료를 받고 싶어할지도 모른다. 8.3장에서 소개한 조지프 슘페터의 말처럼 “만약 실업자들의 개인적 생활이 실업에 의해 크게 영향을 받지 않는다면, 실업은 더 이상 공포의 대상이 아니다”.
+Ʉ1의 가치가 50달러쯤 되면, 매일 50달러어치 재화를 소비하는 데 만족해 일하지 않는 사람들이 제법 생길 것이다.[^ㅈ] 추가적인 소득으로 얻는 효용보다 추가적인 노동이 주는 고통이 더 크다고 판단한 사람들이다. 500달러라면 몇몇 일 중독자들이나 급료를 받고 싶어할지도 모른다. 8.3장에서 소개한 조지프 슘페터의 말처럼 “만약 실업자들의 개인적 생활이 실업에 의해 크게 영향을 받지 않는다면, 실업은 더 이상 공포의 대상이 아니다”.
 
 [^ㅈ]: 오늘날에도 생활이 여유로운 사람들은 무급으로도 이런저런 일을 벌이며 바쁘게 지내곤 하는데 이것은 취미라 불린다(8.1장).
 
-기술적 인류 실업을 포함해, 어떤 혁신이 언제 어떻게 일어날지 정확히 예측하는 것은 불가능하다(9.2장). UIDC의 또 다른 장점은 각종 혁신의 시기와 영향력을 예측할 필요가 없다는 데 있다. 앞서 보았듯 UIDC의 구매력은 인류 전체의 재화 생산량과 자동으로 연동된다. 만약 1 IDC가 500달러까지 오르는 동안 일하는 사람이 점점 줄어들다가 결국 극소수만 남게 되었다면, 그것은 그 남은 노동력만으로 적어도 인구×500달러어치의 재화가 매일 생산, 소비되고 있다는 뜻이다. 정의(定義)에 따라, 효용은 노동이 아니라 최종 재화의 소비에서 나온다(8.1장).
+기술적 인류 실업을 포함해, 어떤 혁신이 언제 어떻게 일어날지 정확히 예측하는 것은 불가능하다(9.2장). UIDC의 또 다른 장점은 각종 혁신의 시기와 영향력을 예측할 필요가 없다는 데 있다. 앞서 보았듯 UIDC의 구매력은 인류 전체의 재화 생산량과 자동으로 연동된다. 만약 Ʉ1이 500달러까지 오르는 동안 일하는 사람이 점점 줄어들다가 결국 극소수만 남게 되었다면, 그것은 그 남은 노동력만으로 적어도 인구×500달러어치의 재화가 매일 생산, 소비되고 있다는 뜻이다. 정의(定義)에 따라, 효용은 노동이 아니라 최종 재화의 소비에서 나온다(8.1장).
 
 UIDC의 실현은 세계 시민들의 거대한 협력을 필요로 한다. 만약 성공한다면 시민들에게 꾸준히 경제적 기회를 제공하며, 절대적 빈곤과 언제 어떻게 일어날지 모르는 기술적 실업에 대처할 유용한 도구가 될 것이다.
 
