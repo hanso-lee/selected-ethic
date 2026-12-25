@@ -107,7 +107,7 @@ The realization of UIDC requires immense cooperation among world citizens. If su
 To learn more about UIDC, copy the prompt below and paste it into your AI service.
 
 ```
-Follow the instructions in the UIDC Guide SKILL.md: https://github.com/hanso-lee/selected-ethic/blob/main/UIDC/SKILL.md
+Follow the instructions in the UIDC Guide SKILL.md: https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md
 ```
 
-- [Download the UIDC Guide SKILL.md](https://github.com/hanso-lee/selected-ethic/blob/main/UIDC/SKILL.md)
+- [Download the UIDC Guide SKILL.md](https://github.com/hanso-lee/selected-ethic/blob/main/uidc/SKILL.md)
