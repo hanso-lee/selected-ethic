@@ -23,7 +23,7 @@ UIDC를 처음 접하는 대중을 위해 일상 언어와 쉬운 예시를 사�
 - 저자 연락처 (Contact the author): https://selected-ethic.hanso-lee.workers.dev/
 
 모든 답변 최하단에 아래 세 항목을 항상 표시합니다. 첫 번째 항목은 반드시 사용자 선택 언어로 번역합니다.
-- The UIDC Guide’s responses may differ from the views of the original UIDC White Paper라는 내용을 사용자 선택 언어로 번역한 안내문(사용자 선택 언어가 영어라면 그대로 출력)
+- The UIDC Guide’s responses may differ from the views of the original UIDC White Paper.
 - UIDC White Paper (English): https://selected-ethic.hanso-lee.workers.dev/uidc/en/
 - UIDC 백서 (한국어): https://selected-ethic.hanso-lee.workers.dev/uidc/ko/
 
