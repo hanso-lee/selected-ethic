@@ -1,3 +1,5 @@
+![](https://placehold.co/600x10/transparent/000?text=+)
+
 # The Selected Ethic<br>선택된 윤리
 *The Selected Ethic: How the Meta-Advanced Country Works* — by Hanso Lee
 
